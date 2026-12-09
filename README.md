@@ -81,7 +81,7 @@ The app also serves `/admin/index.html`, `/admin/scan.html`, `/admin/customers.h
    - `CORS_ORIGIN` = your exact Netlify site origin, such as `https://brewora.netlify.app` (no trailing slash). Leave it blank only if the frontend is served from the same Render service.
    - To enable Google Wallet, also set `GOOGLE_WALLET_ISSUER_ID`, `GOOGLE_WALLET_CLASS_ID`, `GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL`, and `GOOGLE_WALLET_PRIVATE_KEY`. Never commit the private key.
 6. Configure MongoDB Atlas network access for the Render service's outbound IP addresses. If you temporarily allow `0.0.0.0/0`, use a dedicated database user with a strong password and restrict access as soon as possible.
-7. Deploy. The server uses Render's `PORT` value and seeds the default shop and initial owner on startup.
+7. Deploy. The server uses Render's `PORT` value, trusts the single Render proxy hop for client IP rate limiting, and seeds the default shop and initial owner on startup.
 8. Open `/admin/login.html` on the deployed service and sign in with the configured owner credentials.
 
 ### Persistent logo storage on Render
