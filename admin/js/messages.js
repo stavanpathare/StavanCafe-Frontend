@@ -46,7 +46,7 @@ function appendHistoryMessage(message) {
     ? `Sent to ${message.sentCount} customers`
     : message.status === 'failed'
       ? 'Delivery failed'
-      : 'Saved; wallet delivery is not configured';
+      : 'Draft; no eligible Google Wallet passes were available';
 
   article.append(header, date, body, delivery);
   messageHistory.append(article);
@@ -96,7 +96,7 @@ messageForm.addEventListener('submit', async (event) => {
   };
 
   sendOfferButton.disabled = true;
-  sendOfferButton.textContent = 'Saving offer…';
+  sendOfferButton.textContent = 'Sending via Google Wallet…';
   try {
     const data = await AdminAPI.request('/messages', {
       method: 'POST',
