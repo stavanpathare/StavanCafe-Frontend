@@ -1,11 +1,8 @@
-(() => {
-  const apiBaseUrl = new URL(
-    window.STAVAN_API_BASE_URL || '/api',
-    window.location.origin
-  ).href.replace(/\/$/, '');
+  (() => {
+  const apiBaseUrl = 'https://stavancafe-backend.onrender.com';
   const backendOrigin = new URL(apiBaseUrl).origin;
 
-  window.StavanConfig = Object.freeze({
+  window.BreworaConfig = Object.freeze({
     apiUrl(path) {
       if (typeof path !== 'string' || !path.startsWith('/')) {
         throw new TypeError('API paths must start with a slash.');
