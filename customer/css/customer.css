@@ -498,6 +498,42 @@ input {
   color: var(--muted);
 }
 
+.customer-social-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.customer-social-links a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 9px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: rgba(255, 253, 249, 0.97);
+  color: #51493f;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: left;
+  text-decoration: none;
+}
+
+.customer-social-links a:hover {
+  border-color: #d7c8b3;
+  background: #fff;
+}
+
+.customer-social-links img {
+  flex: 0 0 auto;
+  width: 23px;
+  height: 23px;
+}
+
 .card-status {
   margin: 0 0 13px;
   padding: 11px 13px;
@@ -538,6 +574,16 @@ input {
 
   .stamp-circle {
     width: 43px;
+  }
+
+  .customer-social-links {
+    gap: 7px;
+  }
+
+  .customer-social-links a {
+    gap: 6px;
+    padding: 8px;
+    font-size: 10px;
   }
 }
 
