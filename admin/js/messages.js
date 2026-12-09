@@ -65,7 +65,7 @@ async function deleteMessage(messageId, button) {
   if (!messageId || button.disabled) {
     return;
   }
-  if (!window.confirm('Delete this message from the history? This cannot be undone.')) {
+  if (!(await AdminAPI.confirm('Delete this message from the history? This cannot be undone.'))) {
     return;
   }
 
@@ -138,7 +138,7 @@ messageForm.addEventListener('submit', async (event) => {
 
     const confirmation =
       `Send "${payload.title}" to ${recipientCount} Google Wallet customers?\n\n${payload.message}`;
-    if (!window.confirm(confirmation)) {
+    if (!(await AdminAPI.confirm(confirmation))) {
       return;
     }
 

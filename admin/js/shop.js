@@ -23,7 +23,7 @@ function setLogoImage(image, fallback, url, alt) {
     return;
   }
 
-  image.src = window.BreworaConfig.assetUrl(url);
+  image.src = window.StavanConfig.assetUrl(url);
   image.alt = alt;
   image.hidden = false;
   fallback.hidden = true;
@@ -34,8 +34,8 @@ function setLogoImage(image, fallback, url, alt) {
 }
 
 function drawPreview() {
-  const name = document.querySelector('#shopNameInput').value.trim() || 'Brewora';
-  const color = document.querySelector('#themeColorInput').value || '#6F4E37';
+  const name = document.querySelector('#shopNameInput').value.trim() || 'Stavan Cafe';
+  const color = document.querySelector('#themeColorInput').value || '#0B0B0D';
   const target = Number(document.querySelector('#rewardTargetInput').value);
   const rewardText = document.querySelector('#rewardTextInput').value.trim() || 'Free coffee';
   const stampCount = Number.isInteger(target) && target > 0 ? Math.min(target, 100) : 10;
@@ -57,11 +57,13 @@ function drawPreview() {
 }
 
 function populateShop(shop) {
-  document.querySelector('#shopNameInput').value = shop.name || 'Brewora';
-  document.querySelector('#themeColorInput').value = shop.themeColor || '#6F4E37';
+  document.querySelector('#shopNameInput').value = shop.name || 'Stavan Cafe';
+  document.querySelector('#themeColorInput').value = shop.themeColor || '#0B0B0D';
   document.querySelector('#rewardTargetInput').value = shop.rewardTarget || 10;
   document.querySelector('#cooldownInput').value = shop.cooldownHours ?? 6;
   document.querySelector('#rewardTextInput').value = shop.rewardText || 'Free coffee';
+  document.querySelector('#googleReviewUrlInput').value = shop.googleReviewUrl || '';
+  document.querySelector('#instagramUrlInput').value = shop.instagramUrl || '';
   document.querySelector('#latitudeInput').value = shop.location?.lat ?? '';
   document.querySelector('#longitudeInput').value = shop.location?.lng ?? '';
   document.querySelector('#addressInput').value = shop.location?.address || '';

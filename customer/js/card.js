@@ -9,10 +9,13 @@ const stampGrid = document.querySelector('#stampGrid');
 const customerQr = document.querySelector('#customerQr');
 const walletButton = document.querySelector('#walletButton');
 const walletStatus = document.querySelector('#walletStatus');
+const customerSocialLinks = document.querySelector('#customerSocialLinks');
+const googleReviewLink = document.querySelector('#googleReviewLink');
+const instagramLink = document.querySelector('#instagramLink');
 const queryPublicId = new URLSearchParams(window.location.search).get('id');
 let storedPublicId = null;
 try {
-  storedPublicId = localStorage.getItem('breworaPublicId');
+  storedPublicId = localStorage.getItem('stavanPublicId');
 } catch (error) {
   storedPublicId = null;
 }
@@ -47,15 +50,39 @@ function applyShopDesign(shop) {
   }
 
   if (typeof shop.logoUrl === 'string' && shop.logoUrl.trim()) {
-    shopLogo.src = window.BreworaConfig.assetUrl(shop.logoUrl);
+    shopLogo.src = window.StavanConfig.assetUrl(shop.logoUrl);
     shopLogo.alt = `${shop.name || 'Cafe'} logo`;
     shopLogo.hidden = false;
     shopLogo.onerror = () => {
       shopLogo.onerror = null;
       shopLogo.src = '../assets/logo/logo.png';
-      shopLogo.alt = 'Brewora logo';
+      shopLogo.alt = 'Stavan Cafe logo';
     };
   }
+
+  const socialLinks = [
+    [googleReviewLink, shop.googleReviewUrl],
+    [instagramLink, shop.instagramUrl]
+  ];
+  let hasSocialLink = false;
+  for (const [link, value] of socialLinks) {
+    const url = typeof value === 'string' ? value.trim() : '';
+    try {
+      if (!url || new URL(url).protocol !== 'https:') {
+        link.hidden = true;
+        link.removeAttribute('href');
+        continue;
+      }
+    } catch {
+      link.hidden = true;
+      link.removeAttribute('href');
+      continue;
+    }
+    link.href = url;
+    link.hidden = false;
+    hasSocialLink = true;
+  }
+  customerSocialLinks.hidden = !hasSocialLink;
 }
 
 function renderStamps(stamps, rewardTarget) {
@@ -93,6 +120,7 @@ function fireConfetti(isSmallBurst) {
     startVelocity: isSmallBurst ? 24 : 34,
     ticks: isSmallBurst ? 110 : 180,
     scalar: isSmallBurst ? 0.8 : 1,
+    colors: ['#F5F6F8', '#C7CBD1', '#FFFFFF', '#A3A7B0'],
     origin: { y: 0.68 }
   });
 }
@@ -141,7 +169,7 @@ function renderQrCode() {
     qrLoadFailed = true;
     showStatus(qrLoadError, true);
   };
-  const qrUrl = new URL(window.BreworaConfig.apiUrl(
+  const qrUrl = new URL(window.StavanConfig.apiUrl(
     `/customers/card/${encodeURIComponent(publicId)}/qr`
   ));
   qrUrl.searchParams.set('retry', String(Date.now()));
@@ -154,11 +182,11 @@ async function refreshCard() {
   }
   isRefreshing = true;
   if (!hasLoadedCard) {
-    showStatus('Loading your Brewora card…');
+    showStatus('Loading your Stavan Cafe card…');
   }
 
   try {
-    const response = await fetch(window.BreworaConfig.apiUrl(
+    const response = await fetch(window.StavanConfig.apiUrl(
       `/customers/card/${encodeURIComponent(publicId)}`
     ));
     const data = await response.json();
@@ -196,7 +224,7 @@ walletButton.addEventListener('click', async () => {
   walletButton.disabled = true;
 
   try {
-    const response = await fetch(window.BreworaConfig.apiUrl(
+    const response = await fetch(window.StavanConfig.apiUrl(
       `/wallet/google/${encodeURIComponent(publicId)}`
     ));
     const data = await response.json();
@@ -220,7 +248,7 @@ if (!publicId) {
   window.location.replace('signup.html');
 } else {
   try {
-    localStorage.setItem('breworaPublicId', publicId);
+    localStorage.setItem('stavanPublicId', publicId);
   } catch (error) {
     storageNotice = 'Your card is open, but this browser could not save it for next time.';
   }

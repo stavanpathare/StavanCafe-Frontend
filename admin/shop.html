@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6F4E37">
+  <meta name="theme-color" content="#0B0B0D">
   <link rel="icon" type="image/png" href="/assets/logo/logo.png">
-  <title>Shop settings | Brewora Admin</title>
+  <title>Shop settings | Stavan Cafe Admin</title>
   <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
   <script src="../api-config.js" defer></script>
   <script src="js/api.js" defer></script>
   <script src="js/shop.js" defer></script>
@@ -17,7 +18,7 @@
     <aside class="sidebar" id="sidebar">
       <a class="sidebar-brand" href="index.html">
         <img class="brand-badge" src="../assets/logo/logo.png" alt="" aria-hidden="true">
-        <span><strong>Brewora</strong><small>LOYALTY DASHBOARD</small></span>
+        <span><strong>Stavan Cafe</strong><small>LOYALTY DASHBOARD</small></span>
       </a>
       <nav class="sidebar-nav" aria-label="Main navigation">
         <a class="nav-link" data-nav="home" href="index.html"><span>⌂</span>Home</a>
@@ -35,12 +36,12 @@
     <main class="main-content">
       <header class="topbar">
         <button class="menu-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">☰</button>
-        <div><p class="eyebrow">BREWORA CAFE</p><h1>Shop settings</h1></div>
+        <div><p class="eyebrow">STAVAN CAFE</p><h1>Shop settings</h1></div>
       </header>
 
       <section class="page-content">
         <div class="list-page-heading">
-          <div><h2>Make your card feel like Brewora.</h2><p class="muted-copy">Update the details customers see on their loyalty card.</p></div>
+          <div><h2>Make your card feel like Stavan Cafe.</h2><p class="muted-copy">Update the details customers see on their loyalty card.</p></div>
         </div>
         <div class="notice-banner" id="shopError" role="alert" hidden></div>
 
@@ -70,8 +71,8 @@
                 <div>
                   <label for="themeColorInput">Card theme color</label>
                   <div class="color-input-wrap">
-                    <input id="themeColorInput" name="themeColor" type="color" value="#6F4E37" required>
-                    <span id="themeColorValue">#6F4E37</span>
+                    <input id="themeColorInput" name="themeColor" type="color" value="#0B0B0D" required>
+                    <span id="themeColorValue">#0B0B0D</span>
                   </div>
                 </div>
                 <div>
@@ -94,12 +95,18 @@
               <fieldset class="location-fieldset">
                 <legend>Cafe location <span>Optional · Wallet nearby alerts</span></legend>
                 <div class="settings-two-column">
-                  <div><label for="latitudeInput">Latitude</label><input id="latitudeInput" name="lat" type="number" min="-90" max="90" step="any" placeholder="18.4575"></div>
-                  <div><label for="longitudeInput">Longitude</label><input id="longitudeInput" name="lng" type="number" min="-180" max="180" step="any" placeholder="73.8041"></div>
+                  <div><label for="latitudeInput">Latitude</label><input id="latitudeInput" name="lat" type="number" min="-90" max="90" step="any"></div>
+                  <div><label for="longitudeInput">Longitude</label><input id="longitudeInput" name="lng" type="number" min="-180" max="180" step="any"></div>
                 </div>
                 <label for="addressInput">Address</label>
-                <textarea id="addressInput" name="address" rows="2" maxlength="300" placeholder="Karve Nagar, Pune"></textarea>
+                <textarea id="addressInput" name="address" rows="2" maxlength="300"></textarea>
               </fieldset>
+
+              <label for="googleReviewUrlInput">Google review URL <span class="optional-label">Optional</span></label>
+              <input id="googleReviewUrlInput" name="googleReviewUrl" type="url" maxlength="2048">
+
+              <label for="instagramUrlInput">Instagram URL <span class="optional-label">Optional</span></label>
+              <input id="instagramUrlInput" name="instagramUrl" type="url" maxlength="2048">
 
               <p class="form-message" id="shopMessage" role="status" aria-live="polite"></p>
               <button class="button button-primary settings-save-button" id="saveShopButton" type="submit">Save shop settings</button>
@@ -116,7 +123,7 @@
                 <div class="design-shop-lockup">
                   <img id="previewLogo" alt="" hidden>
                   <img id="previewLogoFallback" src="../assets/logo/logo.png" alt="" aria-hidden="true">
-                  <span id="previewShopName">Brewora</span>
+                  <span id="previewShopName">Stavan Cafe</span>
                 </div>
                 <span class="preview-brand-label">REWARDS</span>
               </div>

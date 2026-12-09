@@ -1,6 +1,6 @@
-# Brewora Loyalty Card
+# Stavan Cafe Loyalty Card, a Stavan Labs demo
 
-A digital stamp card for Brewora cafe in Karve Nagar, Pune. The customer pages and admin dashboard are served by one Node.js + Express server. Data is stored in MongoDB Atlas with Mongoose.
+Stavan Cafe Loyalty Card, a Stavan Labs demo.
 
 ## Features
 
@@ -38,7 +38,7 @@ The project directories in this checkout are named `Backend` and `Frontend` (cas
    npm start
    ```
 
-   The server connects to MongoDB, creates the default Brewora shop if needed, and creates the owner account if the configured email does not already exist. You can also run `npm run seed:admin` to seed explicitly; that command requires `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+   The server connects to MongoDB, creates the default Stavan Cafe shop if needed, and creates the owner account if the configured email does not already exist. You can also run `npm run seed:admin` to seed explicitly; that command requires `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
 
 4. Visit:
 
@@ -56,13 +56,15 @@ The app also serves `/admin/index.html`, `/admin/scan.html`, `/admin/customers.h
 | `MONGODB_URI` | Yes | MongoDB Atlas connection string. |
 | `JWT_SECRET` | Yes for admin use | Secret used to sign admin tokens. |
 | `JWT_EXPIRES_IN` | No | JWT lifetime; defaults to `1d`. |
-| `ADMIN_NAME` | No | Name for the initial owner; defaults to `Brewora Owner`. |
+| `ADMIN_NAME` | No | Name for the initial owner; defaults to `Stavan Cafe Owner`. |
 | `ADMIN_EMAIL` | Recommended | Email for creating the initial owner. |
 | `ADMIN_PASSWORD` | Recommended | Password for creating the initial owner. |
-| `CORS_ORIGIN` | No | Exact browser origin allowed to call the API. Set this to the Netlify site origin when frontend and backend are separate; leave blank for same-origin hosting. |
+| `FRONTEND_URL` | No | Public frontend origin; also allowed by API CORS. Use `https://YOUR-SITE.netlify.app` for a Netlify site. |
+| `CORS_ORIGIN` | No | Additional comma-separated browser origins allowed to call the API. |
+| `BASE_URL` | For Wallet logo | Public HTTPS backend origin used to resolve uploaded Shop logos for Wallet. |
 | `LOGO_UPLOAD_DIR` | No | Logo storage directory. Defaults to `Frontend/assets/logo`. |
 | `GOOGLE_WALLET_ISSUER_ID` | For Wallet | Google Wallet issuer ID. |
-| `GOOGLE_WALLET_CLASS_ID` | For Wallet | ID of an existing, approved Loyalty Class, such as `<issuer-id>.brewora_loyalty`. |
+| `GOOGLE_WALLET_CLASS_ID` | For Wallet | ID of the manually created Loyalty Class, such as `<issuer-id>.stavan_loyalty`. |
 | `GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL` | For Wallet | Service account authorized for the issuer. |
 | `GOOGLE_WALLET_PRIVATE_KEY` | For Wallet | Service account private key; configure as a secret in Render. |
 
@@ -79,7 +81,8 @@ The app also serves `/admin/index.html`, `/admin/scan.html`, `/admin/customers.h
    - `ADMIN_NAME`
    - `ADMIN_EMAIL`
    - `ADMIN_PASSWORD`
-   - `CORS_ORIGIN` = your exact Netlify site origin, such as `https://brewora.netlify.app` (no trailing slash). Leave it blank only if the frontend is served from the same Render service.
+   - `FRONTEND_URL` = your exact public frontend origin, such as `https://YOUR-SITE.netlify.app` (no trailing slash).
+   - Set `BASE_URL` to the public HTTPS Render backend origin for uploaded Shop logos.
    - To enable Google Wallet, also set `GOOGLE_WALLET_ISSUER_ID`, `GOOGLE_WALLET_CLASS_ID`, `GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL`, and `GOOGLE_WALLET_PRIVATE_KEY`. Never commit the private key.
 6. Configure MongoDB Atlas network access for the Render service's outbound IP addresses. If you temporarily allow `0.0.0.0/0`, use a dedicated database user with a strong password and restrict access as soon as possible.
 7. Deploy. The server uses Render's `PORT` value, trusts the single Render proxy hop for client IP rate limiting, and seeds the default shop and initial owner on startup.
@@ -99,13 +102,13 @@ The app serves files from that directory at `/assets/logo/`. Without a persisten
 
 1. Create a Netlify site from the same repository.
 2. Set **Base directory** to `Frontend`, leave **Build command** empty, and set **Publish directory** to `.`. The frontend is static HTML/CSS/JavaScript and has no build step.
-3. In `Frontend/api-config.js`, confirm `apiBaseUrl` points to the Render backend, for example `https://brewora-backend.onrender.com/api`, then deploy the frontend.
-4. In Render's environment settings, set `CORS_ORIGIN` to the exact Netlify site origin shown in Netlify (for example `https://brewora.netlify.app`, without a trailing slash). If you use a custom domain, use that origin instead.
-5. Redeploy the Render backend after changing `CORS_ORIGIN`, then open the Netlify site and test signup and admin login.
+3. Configure `window.STAVAN_API_BASE_URL` in `Frontend/api-config.js` to the Render API URL ending in `/api`, then deploy the frontend.
+4. In Render's environment settings, set `FRONTEND_URL` to the exact Netlify site origin shown in Netlify (for example `https://YOUR-SITE.netlify.app`, without a trailing slash). If you use a custom domain, use that origin instead.
+5. Redeploy the Render backend after changing `FRONTEND_URL`, then open the Netlify site and test signup and admin login.
 
 The frontend's admin and customer pages use this shared API configuration. It also resolves uploaded logo paths against the backend origin so logos continue to load from Render.
 
-When Express serves the frontend, it provides `/api-config.js` dynamically with a same-origin `/api` base and same-origin asset URLs. The static file in `Frontend/api-config.js` continues to point Netlify deployments to the Render API. Set `CORS_ORIGIN` to the Netlify origin for split hosting; it may be blank when the frontend is served by Express.
+When Express serves the frontend, it provides `/api-config.js` dynamically with a same-origin `/api` base and same-origin asset URLs. The static file in `Frontend/api-config.js` defaults to same-origin; set `window.STAVAN_API_BASE_URL` to the backend `/api` URL for split hosting.
 
 ## API overview
 
@@ -134,7 +137,7 @@ The stamp endpoint atomically increments one stamp per eligible request and neve
 ## Notes
 
 - `Frontend/assets/logo/logo.png` is the default brand image used in the page headers and browser tab icons. A logo uploaded in Shop settings overrides it on customer cards.
-- Google Wallet pass creation, updates, ready-reward notifications, offer delivery, and nearby-location sync require the issuer, service account, and approved class settings described above. Offers notify customers who have added the Brewora Wallet pass; customers without a saved pass are skipped. Cafe coordinates from Shop settings are synced as Wallet merchant locations for nearby notifications.
+- Google Wallet pass creation, updates, ready-reward notifications, offer delivery, and nearby-location sync require the issuer, service account, and approved class settings described above. Offers notify customers who have added the Stavan Cafe Wallet pass; customers without a saved pass are skipped. Shop coordinates are included as Wallet merchant locations only when configured.
 - Report reward-earned and reward-claimed totals are all-time sums of customer counters. Stamp totals and daily stamp charts use Visit records, while pending rewards count customers whose reward is ready.
 - Customer QR images are generated by the backend, so they do not depend on a browser CDN. The admin scanner and report charts still use CDNs and need network access.
 - Google Wallet requires an enabled Wallet API, a service account authorized for the issuer, and an approved Loyalty Class. Set its exact ID as `GOOGLE_WALLET_CLASS_ID`.

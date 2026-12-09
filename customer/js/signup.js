@@ -19,20 +19,20 @@ function applyShopDesign(shop) {
   }
 
   if (typeof shop.logoUrl === 'string' && shop.logoUrl.trim()) {
-    shopLogo.src = window.BreworaConfig.assetUrl(shop.logoUrl);
+    shopLogo.src = window.StavanConfig.assetUrl(shop.logoUrl);
     shopLogo.alt = `${shop.name || 'Cafe'} logo`;
     shopLogo.hidden = false;
     shopLogo.onerror = () => {
       shopLogo.onerror = null;
       shopLogo.src = '../assets/logo/logo.png';
-      shopLogo.alt = 'Brewora logo';
+      shopLogo.alt = 'Stavan Cafe logo';
     };
   }
 }
 
 async function loadShopDesign() {
   try {
-    const response = await fetch(window.BreworaConfig.apiUrl('/shop/public'));
+    const response = await fetch(window.StavanConfig.apiUrl('/shop/public'));
     const data = await response.json();
     if (!response.ok) {
       throw new Error(data.error || 'Could not load cafe details.');
@@ -61,7 +61,7 @@ signupForm.addEventListener('submit', async (event) => {
   signupButton.textContent = 'Creating your card…';
 
   try {
-    const response = await fetch(window.BreworaConfig.apiUrl('/customers/signup'), {
+    const response = await fetch(window.StavanConfig.apiUrl('/customers/signup'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
@@ -74,7 +74,7 @@ signupForm.addEventListener('submit', async (event) => {
       throw new Error('The server did not return a card ID. Please try again.');
     }
 
-    localStorage.setItem('breworaPublicId', data.publicId);
+    localStorage.setItem('stavanPublicId', data.publicId);
     window.location.assign(`card.html?id=${encodeURIComponent(data.publicId)}`);
   } catch (error) {
     formStatus.textContent = error.message || 'Something went wrong. Please try again.';

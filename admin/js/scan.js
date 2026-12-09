@@ -106,7 +106,7 @@ async function submitCustomerAction(action) {
 
   if (action === 'redeem') {
     const rewardText = currentPreview.shop.rewardText || 'your reward';
-    if (!window.confirm(`Give ${rewardText} to ${currentPreview.customer.name}?`)) {
+    if (!(await AdminAPI.confirm(`Give ${rewardText} to ${currentPreview.customer.name}?`))) {
       return;
     }
   }

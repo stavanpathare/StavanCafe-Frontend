@@ -83,7 +83,7 @@ function renderCustomers(customers) {
 }
 
 async function claimReward(customer, button) {
-  if (button.disabled || !window.confirm(`Give ${rewardText} to ${customer.name}?`)) {
+  if (button.disabled || !(await AdminAPI.confirm(`Give ${rewardText} to ${customer.name}?`))) {
     return;
   }
 

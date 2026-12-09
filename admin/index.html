@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6F4E37">
+  <meta name="theme-color" content="#0B0B0D">
   <link rel="icon" type="image/png" href="/assets/logo/logo.png">
-  <title>Home | Brewora Admin</title>
+  <title>Home | Stavan Cafe Admin</title>
   <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
   <script src="../api-config.js" defer></script>
   <script src="js/api.js" defer></script>
   <script src="js/home.js" defer></script>
@@ -17,7 +18,7 @@
     <aside class="sidebar" id="sidebar">
       <a class="sidebar-brand" href="index.html">
         <img class="brand-badge" src="../assets/logo/logo.png" alt="" aria-hidden="true">
-        <span><strong>Brewora</strong><small>LOYALTY DASHBOARD</small></span>
+        <span><strong>Stavan Cafe</strong><small>LOYALTY DASHBOARD</small></span>
       </a>
       <nav class="sidebar-nav" aria-label="Main navigation">
         <a class="nav-link" data-nav="home" href="index.html"><span>⌂</span>Home</a>
@@ -36,7 +37,7 @@
       <header class="topbar">
         <button class="menu-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">☰</button>
         <div>
-          <p class="eyebrow">BREWORA CAFE</p>
+          <p class="eyebrow">STAVAN CAFE</p>
           <h1>Home</h1>
         </div>
         <div class="topbar-user">
@@ -57,19 +58,19 @@
         <div class="notice-banner" id="homeError" role="alert" hidden></div>
         <div class="metric-grid">
           <article class="metric-card">
-            <span class="metric-icon metric-icon-brown" aria-hidden="true">▦</span>
+            <span class="metric-icon metric-icon-silver" aria-hidden="true">▦</span>
             <p>Today's stamps</p>
             <strong id="todayStamps" aria-live="polite">Loading…</strong>
             <span class="metric-caption">Visits stamped today</span>
           </article>
           <article class="metric-card">
-            <span class="metric-icon metric-icon-green" aria-hidden="true">♙</span>
+            <span class="metric-icon metric-icon-success" aria-hidden="true">♙</span>
             <p>New customers</p>
             <strong id="todayCustomers" aria-live="polite">Loading…</strong>
             <span class="metric-caption">Joined today</span>
           </article>
           <article class="metric-card">
-            <span class="metric-icon metric-icon-gold" aria-hidden="true">★</span>
+            <span class="metric-icon metric-icon-reward" aria-hidden="true">★</span>
             <p>Pending rewards</p>
             <strong id="pendingRewards" aria-live="polite">Loading…</strong>
             <span class="metric-caption">Ready to be claimed</span>

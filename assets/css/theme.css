@@ -1,0 +1,523 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  color-scheme: dark;
+  --bg: #07070A;
+  --bg-2: #101015;
+  --surface: rgba(255, 255, 255, 0.06);
+  --surface-strong: rgba(255, 255, 255, 0.10);
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #F2F3F5;
+  --text-muted: #A3A7B0;
+  --silver: #C7CBD1;
+  --silver-grad: linear-gradient(135deg, #F5F6F8 0%, #B8BDC6 45%, #E6E8EC 100%);
+  --accent: var(--silver);
+  --success: #7ED9A5;
+  --danger: #FF7A7A;
+  --radius: 16px;
+  --blur: blur(18px) saturate(140%);
+  --shadow: 0 10px 40px rgba(0, 0, 0, 0.55);
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --shop-color: var(--silver);
+  --coffee: var(--silver);
+  --coffee-dark: #F5F6F8;
+  --ink: var(--text);
+  --muted: var(--text-muted);
+  --line: var(--border);
+  --canvas: var(--bg);
+  --paper: var(--bg-2);
+}
+
+.button-primary *,
+.primary-button * {
+  color: #07070A !important;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+input::file-selector-button {
+  min-height: 44px;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px;
+  background: var(--surface-strong) !important;
+  color: var(--text) !important;
+}
+
+.logo-input-details input[type="file"]::file-selector-button {
+  min-height: 44px;
+}
+
+html {
+  min-width: 280px;
+  background: var(--bg);
+  font-family: var(--font);
+}
+
+body {
+  min-width: 0;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(199, 203, 209, 0.09), transparent 54%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+}
+
+body * {
+  color: var(--text) !important;
+  font-family: var(--font) !important;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 500 !important;
+}
+
+.sidebar,
+.topbar,
+.content-card,
+.metric-card,
+.report-metric-card,
+.welcome-card,
+.login-panel,
+.signup-panel,
+.qr-panel,
+.customer-social-links a,
+.history-message,
+.search-result {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  background: var(--surface) !important;
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+}
+
+.sidebar {
+  background: rgba(16, 16, 21, 0.88) !important;
+}
+
+.topbar {
+  background: rgba(16, 16, 21, 0.72) !important;
+}
+
+.nav-link:hover,
+.nav-link.is-active,
+.search-result:hover,
+tbody tr:hover {
+  border-color: rgba(199, 203, 209, 0.34);
+  background: var(--surface-strong) !important;
+}
+
+.nav-link.is-active,
+.nav-link.is-active > span,
+.text-link,
+.topbar .eyebrow,
+.welcome-card .eyebrow,
+.preview-heading .eyebrow,
+.login-panel .eyebrow {
+  color: var(--silver) !important;
+}
+
+.nav-link,
+.nav-link > span,
+.topbar-user,
+.muted-copy,
+.metric-caption,
+.metric-card p,
+.metric-card .metric-caption,
+.dashboard-footer,
+.powered-footer,
+.helper-copy,
+.field-help,
+.preview-caption,
+.report-loading,
+.report-filter,
+.report-metric-card > span,
+.report-metric-card small,
+.message-field-footer,
+.wallet-stub-note,
+.history-message-date,
+.history-message-delivery,
+.history-empty,
+.table-pagination,
+.customer-footer,
+.intro-copy,
+.field-hint,
+.shop-notice,
+.qr-panel > p,
+.qr-panel .wallet-status,
+.visit-count span,
+.card-tagline,
+.preview-target,
+.preview-brand-label,
+.preview-card-footer span,
+.phone-field > span {
+  color: var(--text-muted) !important;
+}
+
+.dashboard-footer,
+.powered-footer {
+  border-color: var(--border) !important;
+}
+
+.dashboard-footer strong,
+.powered-footer strong {
+  color: var(--silver) !important;
+}
+
+.button,
+.button-quiet,
+.menu-toggle,
+.table-action,
+.history-delete-button,
+#reader button,
+.primary-button,
+.wallet-button,
+.customer-social-links a {
+  min-height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: var(--font);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.button-primary,
+.primary-button {
+  border-color: rgba(199, 203, 209, 0.55);
+  background: var(--silver-grad) !important;
+  color: #07070A !important;
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--shop-color) 24%, transparent);
+}
+
+.button-primary:hover:not(:disabled),
+.primary-button:hover:not(:disabled) {
+  background: var(--silver-grad) !important;
+  filter: brightness(1.06);
+}
+
+.button-secondary,
+.button-quiet,
+.menu-toggle,
+.wallet-button,
+.history-delete-button {
+  border-color: rgba(199, 203, 209, 0.52) !important;
+  background: var(--surface-strong) !important;
+  color: var(--text) !important;
+}
+
+.button-secondary:hover:not(:disabled),
+.button-quiet:hover:not(:disabled),
+.wallet-button:hover:not(:disabled),
+.history-delete-button:hover:not(:disabled) {
+  background: rgba(199, 203, 209, 0.16) !important;
+}
+
+input,
+select,
+textarea,
+.phone-field,
+.color-input-wrap,
+.logo-preview-frame,
+.location-fieldset,
+.qr-frame,
+.search-result {
+  border-color: var(--border) !important;
+  background: rgba(16, 16, 21, 0.86) !important;
+  color: var(--text) !important;
+}
+
+input,
+select,
+textarea {
+  min-height: 44px;
+  font-family: var(--font) !important;
+  font-size: 16px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted) !important;
+  opacity: 1;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+button:focus-visible,
+a:focus-visible,
+.phone-field:focus-within {
+  outline: 2px solid var(--silver) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 3px rgba(199, 203, 209, 0.18) !important;
+}
+
+.metric-icon,
+.metric-icon-silver,
+.metric-icon-success,
+.metric-icon-reward,
+.welcome-card-mark,
+.live-pill,
+.preview-live-label,
+.status-draft,
+.status-sent,
+.status-failed {
+  border: 1px solid var(--border);
+  background: var(--surface-strong) !important;
+  color: var(--silver) !important;
+}
+
+.live-pill span {
+  background: var(--success) !important;
+}
+
+.notice-banner,
+.card-status.is-error {
+  border: 1px solid rgba(255, 122, 122, 0.45) !important;
+  background: rgba(255, 122, 122, 0.12) !important;
+  color: var(--danger) !important;
+}
+
+.card-status {
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-muted) !important;
+}
+
+.form-status,
+.login-panel .form-message {
+  color: var(--danger) !important;
+}
+
+.form-message,
+.message-status {
+  color: var(--success) !important;
+}
+
+.form-message.is-error,
+.message-status.is-error,
+.settings-card .form-message.is-error {
+  color: var(--danger) !important;
+}
+
+.reward-notice,
+.reward-ready-badge {
+  border: 1px solid rgba(199, 203, 209, 0.45) !important;
+  background: rgba(199, 203, 209, 0.12) !important;
+  color: var(--silver) !important;
+}
+
+.cooldown-notice {
+  border: 1px solid var(--border) !important;
+  background: var(--surface) !important;
+  color: var(--text-muted) !important;
+}
+
+.toast {
+  border: 1px solid var(--border) !important;
+  border-radius: var(--radius) !important;
+  background: rgba(16, 16, 21, 0.96) !important;
+  color: var(--text) !important;
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+  font-size: 16px;
+}
+
+.toast.is-error {
+  border-color: rgba(255, 122, 122, 0.55) !important;
+  background: #281417 !important;
+}
+
+table th,
+.table-pagination,
+.preview-heading,
+.preview-card-footer,
+.visit-count,
+.sidebar-bottom {
+  border-color: var(--border) !important;
+}
+
+table th {
+  background: var(--surface-strong) !important;
+}
+
+tbody tr {
+  transition: background-color 140ms ease;
+}
+
+.loyalty-card,
+.design-preview-card {
+  border: 1px solid transparent !important;
+  border-radius: var(--radius) !important;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.025)) padding-box,
+    linear-gradient(145deg, rgba(24, 25, 30, 0.97), rgba(12, 12, 16, 0.98)) padding-box,
+    var(--silver-grad) border-box !important;
+  color: var(--text) !important;
+  -webkit-backdrop-filter: var(--blur);
+  backdrop-filter: var(--blur);
+  box-shadow: var(--shadow);
+}
+
+.loyalty-card .card-kicker,
+.loyalty-card .card-tagline,
+.loyalty-card .visit-count span,
+.design-preview-card .preview-brand-label,
+.design-preview-card .preview-target,
+.design-preview-card .preview-card-footer span {
+  color: var(--text-muted) !important;
+}
+
+.stamp-circle,
+.preview-stamp {
+  border: 1px solid rgba(199, 203, 209, 0.76) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  color: var(--silver) !important;
+}
+
+.stamp-circle.is-filled,
+.preview-stamp.is-filled {
+  border: 1px solid rgba(245, 246, 248, 0.78) !important;
+  background: var(--silver-grad) !important;
+  color: #07070A !important;
+  box-shadow: 0 0 16px color-mix(in srgb, var(--shop-color) 34%, transparent);
+}
+
+.preview-stamp.is-filled {
+  box-shadow: 0 0 16px color-mix(in srgb, var(--preview-color) 34%, transparent);
+}
+
+.reward-ready-banner {
+  border: 1px solid rgba(245, 246, 248, 0.45) !important;
+  background: rgba(245, 246, 248, 0.11) !important;
+  box-shadow: 0 0 24px rgba(245, 246, 248, 0.10);
+}
+
+.reward-star,
+.wallet-icon {
+  color: var(--silver) !important;
+}
+
+@keyframes reward-card-pulse {
+  0%,
+  100% {
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), 0 0 0 1px rgba(245, 246, 248, 0.16);
+  }
+  50% {
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), 0 0 0 5px rgba(245, 246, 248, 0.24);
+  }
+}
+
+.reward-ready-banner {
+  animation: reward-banner-bounce 620ms ease-out both;
+}
+
+#reader {
+  border: 1px solid rgba(199, 203, 209, 0.72) !important;
+  border-radius: 12px !important;
+  background: #050507 !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+}
+
+#reader button,
+#reader select {
+  border-color: var(--silver) !important;
+  background: #101015 !important;
+}
+
+.optional-label {
+  color: var(--text-muted) !important;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.login-page {
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(199, 203, 209, 0.09), transparent 54%),
+    var(--bg) !important;
+}
+
+dialog,
+.modal,
+.confirm-dialog {
+  width: min(440px, calc(100vw - 32px));
+  max-width: calc(100vw - 32px);
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #101015;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 12px;
+  font-size: 20px;
+}
+
+.confirm-dialog .confirm-message {
+  margin: 0 0 22px;
+  color: var(--text-muted) !important;
+  font-size: 16px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+dialog::backdrop {
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .sidebar,
+  .topbar,
+  .content-card,
+  .metric-card,
+  .report-metric-card,
+  .welcome-card,
+  .login-panel,
+  .signup-panel,
+  .qr-panel,
+  .customer-social-links a,
+  .history-message,
+  .search-result,
+  .loyalty-card,
+  .design-preview-card {
+    background-color: #15151B !important;
+  }
+}
+
+@media (max-width: 390px) {
+  .button,
+  .button-quiet,
+  .history-delete-button {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .loyalty-card.reward-ready,
+  .loyalty-card.reward-ready .stamp-circle.is-filled,
+  .reward-ready-banner {
+    animation: none !important;
+  }
+}

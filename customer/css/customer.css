@@ -1,13 +1,7 @@
 :root {
-  color-scheme: light;
-  --shop-color: #6f4e37;
-  --ink: #28251f;
-  --muted: #77736b;
-  --paper: #fbf8f2;
-  --line: #e9e2d7;
-  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
-  background: #f3efe8;
-  color: var(--ink);
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
 }
 
 * {

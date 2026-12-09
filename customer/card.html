@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#6F4E37">
+  <meta name="theme-color" content="#0B0B0D">
   <link rel="icon" type="image/png" href="/assets/logo/logo.png">
-  <title>Your Brewora Loyalty Card</title>
+  <title>Your Stavan Cafe Loyalty Card</title>
   <link rel="stylesheet" href="css/customer.css">
+  <link rel="stylesheet" href="../assets/css/theme.css">
   <script src="../api-config.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
   <script src="js/card.js" defer></script>
@@ -14,8 +15,8 @@
 <body>
   <main class="page-shell card-shell">
     <header class="brand-header">
-      <img class="brand-logo" id="shopLogo" src="../assets/logo/logo.png" alt="Brewora logo">
-      <span class="brand-name" id="shopName">Brewora</span>
+      <img class="brand-logo" id="shopLogo" src="../assets/logo/logo.png" alt="Stavan Cafe logo">
+      <span class="brand-name" id="shopName">Stavan Cafe</span>
     </header>
 
     <div class="card-status" id="cardStatus" role="status" aria-live="polite" hidden></div>
@@ -23,7 +24,7 @@
     <section class="loyalty-card" id="loyaltyCard" aria-labelledby="cardGreeting" hidden>
       <div class="loyalty-card-top">
         <div>
-          <p class="card-kicker">BREWORA REWARDS</p>
+          <p class="card-kicker">STAVAN CAFE REWARDS</p>
           <h1 id="cardGreeting">Hello there</h1>
         </div>
         <img class="coffee-symbol" src="../assets/logo/logo.png" alt="" aria-hidden="true">
@@ -43,10 +44,10 @@
     </section>
 
     <section class="qr-panel" id="qrPanel" aria-labelledby="qrTitle" hidden>
-      <h2 id="qrTitle">Your Brewora card</h2>
+      <h2 id="qrTitle">Your Stavan Cafe card</h2>
       <p>Show this code to our team when you visit.</p>
       <div class="qr-frame">
-        <img id="customerQr" alt="Your Brewora loyalty card QR code">
+        <img id="customerQr" alt="Your Stavan Cafe loyalty card QR code">
       </div>
       <p class="qr-refresh-note">Your card updates automatically every 15 seconds.</p>
       <button class="wallet-button" id="walletButton" type="button">
@@ -56,12 +57,12 @@
       <p class="wallet-status" id="walletStatus" role="status" aria-live="polite"></p>
     </section>
 
-    <nav class="customer-social-links" aria-label="Connect with Brewora">
-      <a href="https://g.page/r/CatI3XPxnmNoEAg/review" target="_blank" rel="noopener noreferrer">
+    <nav class="customer-social-links" id="customerSocialLinks" aria-label="Connect with Stavan Cafe" hidden>
+      <a id="googleReviewLink" target="_blank" rel="noopener noreferrer" hidden>
         <img src="../assets/icons/google-review.svg" alt="">
         <span>Leave us a Google review</span>
       </a>
-      <a href="https://www.instagram.com/brewora_karvenagar/" target="_blank" rel="noopener noreferrer">
+      <a id="instagramLink" target="_blank" rel="noopener noreferrer" hidden>
         <img src="../assets/icons/instagram.svg" alt="">
         <span>Follow us on Instagram</span>
       </a>
@@ -69,7 +70,7 @@
 
     <footer class="customer-footer">
       <span class="footer-dot" aria-hidden="true"></span>
-      See you at Brewora
+      Powered by <strong>Stavan Labs</strong>
     </footer>
   </main>
 </body>

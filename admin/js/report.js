@@ -37,6 +37,11 @@ function renderCharts(dailySeries) {
   }
 
   const labels = dailySeries.map((day) => dateLabel(day.date));
+  const theme = getComputedStyle(document.documentElement);
+  const silver = theme.getPropertyValue('--silver').trim();
+  const muted = theme.getPropertyValue('--text-muted').trim();
+  const background = theme.getPropertyValue('--bg-2').trim();
+  const whiteGrid = 'rgba(255,255,255,0.08)';
   const commonOptions = {
     responsive: true,
     maintainAspectRatio: false,
@@ -44,7 +49,7 @@ function renderCharts(dailySeries) {
     plugins: {
       legend: { display: false },
       tooltip: {
-        backgroundColor: '#29251f',
+        backgroundColor: background,
         padding: 11,
         titleFont: { size: 12 },
         bodyFont: { size: 12 }
@@ -53,12 +58,12 @@ function renderCharts(dailySeries) {
     scales: {
       x: {
         grid: { display: false },
-        ticks: { color: '#827d74', maxTicksLimit: 7, maxRotation: 0 }
+        ticks: { color: muted, maxTicksLimit: 7, maxRotation: 0 }
       },
       y: {
         beginAtZero: true,
-        grid: { color: '#efede8' },
-        ticks: { color: '#827d74', precision: 0 }
+        grid: { color: whiteGrid },
+        ticks: { color: muted, precision: 0 }
       }
     }
   };
@@ -70,13 +75,15 @@ function renderCharts(dailySeries) {
       datasets: [{
         label: 'Stamps',
         data: dailySeries.map((day) => day.stamps),
-        borderColor: '#6f4e37',
-        backgroundColor: 'rgba(111, 78, 55, 0.12)',
+        borderColor: silver,
+        backgroundColor: 'rgba(199,203,209,0.12)',
         borderWidth: 2,
         fill: true,
         tension: 0.32,
         pointRadius: 2,
-        pointHoverRadius: 5
+        pointHoverRadius: 5,
+        pointBackgroundColor: '#FFFFFF',
+        pointBorderColor: silver
       }]
     },
     options: commonOptions
@@ -89,7 +96,8 @@ function renderCharts(dailySeries) {
       datasets: [{
         label: 'New customers',
         data: dailySeries.map((day) => day.newSignups),
-        backgroundColor: '#79917b',
+        backgroundColor: silver,
+        borderColor: '#FFFFFF',
         borderRadius: 4,
         maxBarThickness: 26
       }]
