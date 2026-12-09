@@ -116,7 +116,9 @@ async function refreshCard() {
 
     applyShopDesign(data.shop);
     document.querySelector('#cardGreeting').textContent = `Hello, ${data.customer.name}`;
-    document.querySelector('#rewardText').textContent = data.shop.rewardText || 'Enjoy your reward.';
+    const rewardText = data.shop.rewardText || 'Free coffee';
+    document.querySelector('#rewardProgressText').textContent = `Reward: ${rewardText}`;
+    document.querySelector('#rewardText').textContent = rewardText;
     renderStamps(data.customer.stamps, rewardTarget);
     document.querySelector('#rewardReady').hidden = !data.customer.rewardReady;
     loyaltyCard.hidden = false;
