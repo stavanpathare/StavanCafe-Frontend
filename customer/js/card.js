@@ -3,6 +3,8 @@ const shopLogo = document.querySelector('#shopLogo');
 const loyaltyCard = document.querySelector('#loyaltyCard');
 const qrPanel = document.querySelector('#qrPanel');
 const cardStatus = document.querySelector('#cardStatus');
+const rewardReadyBanner = document.querySelector('#rewardReady');
+const rewardTextElement = document.querySelector('#rewardText');
 const stampGrid = document.querySelector('#stampGrid');
 const customerQr = document.querySelector('#customerQr');
 const walletButton = document.querySelector('#walletButton');
@@ -19,6 +21,11 @@ let isRefreshing = false;
 let hasLoadedCard = false;
 let storageNotice = '';
 let qrLoadFailed = false;
+let wasReady = false;
+let renderedStampProgress = '';
+let rewardClaimedTimer;
+let rewardClaimedUntil = 0;
+const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const qrLoadError = 'The QR code could not be loaded. Please try again.';
 
 function showStatus(message, isError = false) {
@@ -53,6 +60,12 @@ function applyShopDesign(shop) {
 
 function renderStamps(stamps, rewardTarget) {
   const earned = Math.max(0, Math.min(Number(stamps) || 0, rewardTarget));
+  const progress = `${earned}/${rewardTarget}`;
+  if (progress === renderedStampProgress) {
+    document.querySelector('#visitCount').textContent = `${earned} / ${rewardTarget} visits`;
+    return;
+  }
+  renderedStampProgress = progress;
   stampGrid.replaceChildren();
 
   for (let index = 0; index < rewardTarget; index += 1) {
@@ -61,11 +74,55 @@ function renderStamps(stamps, rewardTarget) {
     circle.className = isFilled ? 'stamp-circle is-filled' : 'stamp-circle';
     circle.setAttribute('role', 'listitem');
     circle.setAttribute('aria-label', `Visit ${index + 1}: ${isFilled ? 'stamped' : 'not stamped'}`);
-    circle.textContent = isFilled ? '✓' : String(index + 1);
+    circle.style.setProperty('--i', index);
+    circle.textContent = isFilled ? '★' : String(index + 1);
     stampGrid.append(circle);
   }
 
   document.querySelector('#visitCount').textContent = `${earned} / ${rewardTarget} visits`;
+}
+
+function fireConfetti(isSmallBurst) {
+  if (reducedMotionQuery.matches || typeof window.confetti !== 'function') {
+    return;
+  }
+
+  window.confetti({
+    particleCount: isSmallBurst ? 32 : 100,
+    spread: isSmallBurst ? 48 : 72,
+    startVelocity: isSmallBurst ? 24 : 34,
+    ticks: isSmallBurst ? 110 : 180,
+    scalar: isSmallBurst ? 0.8 : 1,
+    origin: { y: 0.68 }
+  });
+}
+
+function showRewardClaimed() {
+  rewardClaimedUntil = Date.now() + 4000;
+  showStatus('Reward claimed ✅');
+  window.clearTimeout(rewardClaimedTimer);
+  rewardClaimedTimer = window.setTimeout(() => {
+    rewardClaimedUntil = 0;
+    if (cardStatus.textContent === 'Reward claimed ✅') {
+      showStatus(storageNotice);
+    }
+  }, 4000);
+}
+
+function updateRewardReady(isReady, rewardText) {
+  loyaltyCard.classList.toggle('reward-ready', isReady);
+  rewardReadyBanner.hidden = !isReady;
+  if (isReady) {
+    rewardTextElement.textContent = `${rewardText}! Show this to the staff`;
+  }
+
+  if (isReady && !wasReady) {
+    fireConfetti(false);
+  } else if (!isReady && wasReady) {
+    showRewardClaimed();
+    fireConfetti(true);
+  }
+  wasReady = isReady;
 }
 
 function renderQrCode() {
@@ -118,17 +175,15 @@ async function refreshCard() {
     document.querySelector('#cardGreeting').textContent = `Hello, ${data.customer.name}`;
     const rewardText = data.shop.rewardText || 'Free coffee';
     document.querySelector('#rewardProgressText').textContent = `Reward: ${rewardText}`;
-    document.querySelector('#rewardText').textContent = rewardText;
     renderStamps(data.customer.stamps, rewardTarget);
-    document.querySelector('#rewardReady').hidden = !data.customer.rewardReady;
     loyaltyCard.hidden = false;
     qrPanel.hidden = false;
-    showStatus('');
-    renderQrCode();
-    hasLoadedCard = true;
-    if (storageNotice) {
+    if (Date.now() >= rewardClaimedUntil) {
       showStatus(storageNotice);
     }
+    updateRewardReady(Boolean(data.customer.rewardReady), rewardText);
+    renderQrCode();
+    hasLoadedCard = true;
   } catch (error) {
     showStatus(error.message || 'Your card could not be refreshed.', true);
   } finally {

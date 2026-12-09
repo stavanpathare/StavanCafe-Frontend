@@ -20,6 +20,7 @@ function updateMetrics(data) {
   document.querySelector('#reportTotalStamps').textContent = data.totalStamps;
   document.querySelector('#reportRewardsEarned').textContent = data.rewardsEarned;
   document.querySelector('#reportRewardsRedeemed').textContent = data.rewardsRedeemed;
+  document.querySelector('#reportPendingRewards').textContent = data.pendingRewards;
   document.querySelector('#reportTotalCustomers').textContent = data.totalCustomers;
 }
 

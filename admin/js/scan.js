@@ -31,9 +31,14 @@ function formatRemainingTime(milliseconds) {
 
 function updatePreview(data) {
   currentPreview = data;
+  const rewardTarget = data.shop.rewardTarget;
   document.querySelector('#previewTitle').textContent = data.customer.name;
-  document.querySelector('#previewStamps').textContent = data.customer.stamps;
+  document.querySelector('#previewStamps').textContent =
+    `${data.customer.stamps} / ${rewardTarget}`;
   document.querySelector('#previewVisits').textContent = data.customer.totalVisits;
+  const rewardText = data.shop.rewardText || 'your reward';
+  document.querySelector('#previewReward').textContent =
+    `Reward ready — ${rewardText}. Claim it before adding another stamp.`;
   document.querySelector('#previewReward').hidden = !data.customer.rewardReady;
 
   const cooldownNotice = document.querySelector('#cooldownNotice');
@@ -43,6 +48,7 @@ function updatePreview(data) {
     ? `This customer was stamped recently. Try again in ${formatRemainingTime(data.remainingMs)}.`
     : '';
 
+  addStampButton.hidden = data.customer.rewardReady;
   addStampButton.disabled = !data.canStamp || isSubmitting;
   redeemButton.hidden = !data.customer.rewardReady;
   redeemButton.disabled = !data.customer.rewardReady || isSubmitting;
@@ -98,6 +104,13 @@ async function submitCustomerAction(action) {
     return;
   }
 
+  if (action === 'redeem') {
+    const rewardText = currentPreview.shop.rewardText || 'your reward';
+    if (!window.confirm(`Give ${rewardText} to ${currentPreview.customer.name}?`)) {
+      return;
+    }
+  }
+
   const now = Date.now();
   const previousAction = actionAt.get(currentPublicId) || 0;
   if (now - previousAction < 3000) {
@@ -114,7 +127,7 @@ async function submitCustomerAction(action) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ publicId: currentPublicId })
     });
-    showToast(data.message || (action === 'stamp' ? 'Stamp added.' : 'Reward redeemed.'));
+    showToast(data.message || (action === 'stamp' ? 'Stamp added.' : 'Reward claimed. Card reset to 0.'));
     await loadCustomer(currentPublicId, false);
   } catch (error) {
     showToast(error.message || 'The customer action could not be completed.', true);
@@ -127,7 +140,7 @@ async function submitCustomerAction(action) {
   }
 }
 
-function renderSearchResults(customers) {
+function renderSearchResults(customers, rewardTarget) {
   searchResults.replaceChildren();
   if (!customers.length) {
     const empty = document.createElement('p');
@@ -147,9 +160,10 @@ function renderSearchResults(customers) {
     const phone = document.createElement('small');
     phone.textContent = customer.phone;
     details.append(name, phone);
-    const stamps = document.createElement('span');
-    stamps.textContent = `${customer.stamps} stamps`;
-    button.append(details, stamps);
+    const progress = document.createElement('span');
+    progress.textContent =
+      `${customer.totalVisits} visits · Card ${customer.stamps} / ${rewardTarget}`;
+    button.append(details, progress);
     button.addEventListener('click', () => {
       searchResults.replaceChildren();
       loadCustomer(customer.publicId);
@@ -171,7 +185,7 @@ document.querySelector('#manualSearchForm').addEventListener('submit', async (ev
   try {
     const params = new URLSearchParams({ search, page: '1', limit: '5' });
     const data = await AdminAPI.request(`/customers?${params}`);
-    renderSearchResults(data.customers);
+    renderSearchResults(data.customers, data.shop.rewardTarget);
   } catch (error) {
     showToast(error.message || 'Customer search failed.', true);
   } finally {

@@ -8,6 +8,7 @@
   <title>Your Brewora Loyalty Card</title>
   <link rel="stylesheet" href="css/customer.css">
   <script src="../api-config.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js" defer></script>
   <script src="js/card.js" defer></script>
 </head>
 <body>
@@ -35,12 +36,9 @@
         <span id="rewardProgressText">Reward: Free coffee</span>
       </div>
 
-      <div class="reward-ready" id="rewardReady" hidden>
-        <span class="reward-star" aria-hidden="true">★</span>
-        <span>
-          <strong>Reward ready!</strong>
-          <span id="rewardText">Enjoy a free coffee.</span>
-        </span>
+      <div class="reward-ready-banner" id="rewardReady" role="status" aria-live="polite" hidden>
+        <span class="reward-star" aria-hidden="true">🎉</span>
+        <span id="rewardText"></span>
       </div>
     </section>
 

@@ -54,16 +54,17 @@
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Customer</th>
-                  <th scope="col">Mobile</th>
-                  <th scope="col">Stamps</th>
-                  <th scope="col">Visits</th>
-                  <th scope="col">Rewards</th>
-                  <th scope="col">Last visit</th>
+                  <th scope="col">Name</th>
+                  <th scope="col">Phone</th>
+                  <th scope="col">Total visits</th>
+                  <th scope="col">Card</th>
+                  <th scope="col">Rewards claimed</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Action</th>
                 </tr>
               </thead>
               <tbody id="customerRows">
-                <tr><td class="table-message" colspan="6">Loading customers…</td></tr>
+                <tr><td class="table-message" colspan="7">Loading customers…</td></tr>
               </tbody>
             </table>
           </div>
@@ -76,6 +77,7 @@
           </div>
         </section>
       </section>
+      <div class="toast" id="customersToast" role="status" aria-live="polite" hidden></div>
       <footer class="dashboard-footer">Powered by <strong>Stavan Labs</strong></footer>
     </main>
   </div>
