@@ -1304,6 +1304,35 @@ a {
   overflow-wrap: anywhere;
 }
 
+.history-message-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+}
+
+.history-delete-button {
+  min-height: 25px;
+  padding: 0 7px;
+  border: 1px solid #ead8d4;
+  border-radius: 6px;
+  background: #fff;
+  color: #984b41;
+  cursor: pointer;
+  font: inherit;
+  font-size: 9px;
+  font-weight: 650;
+}
+
+.history-delete-button:hover:not(:disabled) {
+  background: #fff4f1;
+}
+
+.history-delete-button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .message-status-badge {
   flex: 0 0 auto;
   padding: 4px 7px;

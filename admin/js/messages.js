@@ -29,7 +29,16 @@ function appendHistoryMessage(message) {
   const status = document.createElement('span');
   status.className = `message-status-badge status-${message.status}`;
   status.textContent = message.status;
-  header.append(title, status);
+  const deleteButton = document.createElement('button');
+  deleteButton.className = 'history-delete-button';
+  deleteButton.type = 'button';
+  deleteButton.textContent = 'Delete';
+  deleteButton.setAttribute('aria-label', `Delete message: ${message.title}`);
+  deleteButton.addEventListener('click', () => deleteMessage(message._id, deleteButton));
+  const actions = document.createElement('div');
+  actions.className = 'history-message-actions';
+  actions.append(status, deleteButton);
+  header.append(title, actions);
 
   const date = document.createElement('time');
   date.className = 'history-message-date';
@@ -50,6 +59,30 @@ function appendHistoryMessage(message) {
 
   article.append(header, date, body, delivery);
   messageHistory.append(article);
+}
+
+async function deleteMessage(messageId, button) {
+  if (!messageId || button.disabled) {
+    return;
+  }
+  if (!window.confirm('Delete this message from the history? This cannot be undone.')) {
+    return;
+  }
+
+  messagesError.hidden = true;
+  button.disabled = true;
+  button.textContent = 'Deleting…';
+  try {
+    await AdminAPI.request(`/messages/${encodeURIComponent(messageId)}`, {
+      method: 'DELETE'
+    });
+    await loadHistory();
+  } catch (error) {
+    messagesError.textContent = error.message || 'Message could not be deleted.';
+    messagesError.hidden = false;
+    button.disabled = false;
+    button.textContent = 'Delete';
+  }
 }
 
 async function loadHistory() {

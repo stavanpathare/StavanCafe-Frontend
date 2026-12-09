@@ -123,7 +123,7 @@ Admin endpoints require `Authorization: Bearer <JWT>`:
 - `POST /api/scan/stamp`
 - `POST /api/scan/redeem`
 - `GET/PUT /api/shop`
-- `GET/POST /api/messages`
+- `GET/POST /api/messages`, `DELETE /api/messages/:messageId`
 - `GET /api/reports/home`
 - `GET /api/reports/summary?range=7d|30d|90d`
 
