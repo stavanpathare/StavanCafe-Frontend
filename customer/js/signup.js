@@ -24,7 +24,7 @@ function applyShopDesign(shop) {
     shopLogo.hidden = false;
     shopLogo.onerror = () => {
       shopLogo.onerror = null;
-      shopLogo.src = '../assets/logo/logo.jpg';
+      shopLogo.src = '../assets/logo/logo.png';
       shopLogo.alt = 'Brewora logo';
     };
   }

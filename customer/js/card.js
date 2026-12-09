@@ -4,6 +4,7 @@ const loyaltyCard = document.querySelector('#loyaltyCard');
 const qrPanel = document.querySelector('#qrPanel');
 const cardStatus = document.querySelector('#cardStatus');
 const stampGrid = document.querySelector('#stampGrid');
+const customerQr = document.querySelector('#customerQr');
 const walletButton = document.querySelector('#walletButton');
 const walletStatus = document.querySelector('#walletStatus');
 const queryPublicId = new URLSearchParams(window.location.search).get('id');
@@ -17,6 +18,8 @@ const publicId = queryPublicId || storedPublicId;
 let isRefreshing = false;
 let hasLoadedCard = false;
 let storageNotice = '';
+let qrLoadFailed = false;
+const qrLoadError = 'The QR code could not be loaded. Please try again.';
 
 function showStatus(message, isError = false) {
   cardStatus.textContent = message;
@@ -42,7 +45,7 @@ function applyShopDesign(shop) {
     shopLogo.hidden = false;
     shopLogo.onerror = () => {
       shopLogo.onerror = null;
-      shopLogo.src = '../assets/logo/logo.jpg';
+      shopLogo.src = '../assets/logo/logo.png';
       shopLogo.alt = 'Brewora logo';
     };
   }
@@ -66,25 +69,26 @@ function renderStamps(stamps, rewardTarget) {
 }
 
 function renderQrCode() {
-  const canvas = document.querySelector('#customerQr');
-  if (!window.QRCode || typeof window.QRCode.toCanvas !== 'function') {
-    showStatus('The QR code could not be loaded. Check your connection and refresh.', true);
+  if (customerQr.dataset.publicId === publicId && !qrLoadFailed) {
     return;
   }
 
-  window.QRCode.toCanvas(canvas, publicId, {
-    width: 188,
-    margin: 1,
-    errorCorrectionLevel: 'M',
-    color: {
-      dark: '#28251f',
-      light: '#ffffff'
+  qrLoadFailed = false;
+  customerQr.dataset.publicId = publicId;
+  customerQr.onload = () => {
+    if (cardStatus.textContent === qrLoadError) {
+      showStatus(storageNotice);
     }
-  }, (error) => {
-    if (error) {
-      showStatus('The QR code could not be generated. Please refresh the page.', true);
-    }
-  });
+  };
+  customerQr.onerror = () => {
+    qrLoadFailed = true;
+    showStatus(qrLoadError, true);
+  };
+  const qrUrl = new URL(window.BreworaConfig.apiUrl(
+    `/customers/card/${encodeURIComponent(publicId)}/qr`
+  ));
+  qrUrl.searchParams.set('retry', String(Date.now()));
+  customerQr.src = qrUrl.href;
 }
 
 async function refreshCard() {

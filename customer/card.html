@@ -4,17 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#6F4E37">
-  <link rel="icon" type="image/jpeg" href="/assets/logo/logo.jpg">
+  <link rel="icon" type="image/png" href="/assets/logo/logo.png">
   <title>Your Brewora Loyalty Card</title>
   <link rel="stylesheet" href="css/customer.css">
   <script src="../api-config.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.4/qrcode.min.js" defer></script>
   <script src="js/card.js" defer></script>
 </head>
 <body>
   <main class="page-shell card-shell">
     <header class="brand-header">
-      <img class="brand-logo" id="shopLogo" src="../assets/logo/logo.jpg" alt="Brewora logo">
+      <img class="brand-logo" id="shopLogo" src="../assets/logo/logo.png" alt="Brewora logo">
       <span class="brand-name" id="shopName">Brewora</span>
     </header>
 
@@ -26,7 +25,7 @@
           <p class="card-kicker">BREWORA REWARDS</p>
           <h1 id="cardGreeting">Hello there</h1>
         </div>
-        <img class="coffee-symbol" src="../assets/logo/logo.jpg" alt="" aria-hidden="true">
+        <img class="coffee-symbol" src="../assets/logo/logo.png" alt="" aria-hidden="true">
       </div>
       <p class="card-tagline">Good coffee. Great company. One stamp at a time.</p>
 
@@ -49,7 +48,7 @@
       <h2 id="qrTitle">Your Brewora card</h2>
       <p>Show this code to our team when you visit.</p>
       <div class="qr-frame">
-        <canvas id="customerQr" role="img" aria-label="Your loyalty card QR code"></canvas>
+        <img id="customerQr" alt="Your Brewora loyalty card QR code">
       </div>
       <p class="qr-refresh-note">Your card updates automatically every 15 seconds.</p>
       <button class="wallet-button" id="walletButton" type="button">
