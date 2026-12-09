@@ -4,7 +4,6 @@ const formStatus = document.querySelector('#formStatus');
 const shopNotice = document.querySelector('#shopNotice');
 const shopName = document.querySelector('#shopName');
 const shopLogo = document.querySelector('#shopLogo');
-const brandMark = document.querySelector('#brandMark');
 
 function applyShopDesign(shop) {
   shopNotice.textContent = '';
@@ -20,20 +19,20 @@ function applyShopDesign(shop) {
   }
 
   if (typeof shop.logoUrl === 'string' && shop.logoUrl.trim()) {
-    shopLogo.src = shop.logoUrl;
+    shopLogo.src = window.BreworaConfig.assetUrl(shop.logoUrl);
     shopLogo.alt = `${shop.name || 'Cafe'} logo`;
     shopLogo.hidden = false;
-    brandMark.hidden = true;
-    shopLogo.addEventListener('error', () => {
-      shopLogo.hidden = true;
-      brandMark.hidden = false;
-    }, { once: true });
+    shopLogo.onerror = () => {
+      shopLogo.onerror = null;
+      shopLogo.src = '../assets/logo/logo.jpg';
+      shopLogo.alt = 'Brewora logo';
+    };
   }
 }
 
 async function loadShopDesign() {
   try {
-    const response = await fetch('/api/shop/public');
+    const response = await fetch(window.BreworaConfig.apiUrl('/shop/public'));
     const data = await response.json();
     if (!response.ok) {
       throw new Error(data.error || 'Could not load cafe details.');
@@ -62,7 +61,7 @@ signupForm.addEventListener('submit', async (event) => {
   signupButton.textContent = 'Creating your card…';
 
   try {
-    const response = await fetch('/api/customers/signup', {
+    const response = await fetch(window.BreworaConfig.apiUrl('/customers/signup'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)

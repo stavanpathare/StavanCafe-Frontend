@@ -58,7 +58,7 @@ The app also serves `/admin/index.html`, `/admin/scan.html`, `/admin/customers.h
 | `ADMIN_NAME` | No | Name for the initial owner; defaults to `Brewora Owner`. |
 | `ADMIN_EMAIL` | Recommended | Email for creating the initial owner. |
 | `ADMIN_PASSWORD` | Recommended | Password for creating the initial owner. |
-| `CORS_ORIGIN` | No | Allowed cross-origin origin. Leave blank for same-origin use. |
+| `CORS_ORIGIN` | No | Exact browser origin allowed to call the API. Set this to the Netlify site origin when frontend and backend are separate; leave blank for same-origin hosting. |
 | `LOGO_UPLOAD_DIR` | No | Logo storage directory. Defaults to `Frontend/assets/logo`. |
 | `GOOGLE_WALLET_ISSUER_ID` | No | Placeholder; Wallet integration is not active. |
 | `GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL` | No | Placeholder; Wallet integration is not active. |
@@ -77,7 +77,7 @@ The app also serves `/admin/index.html`, `/admin/scan.html`, `/admin/customers.h
    - `ADMIN_NAME`
    - `ADMIN_EMAIL`
    - `ADMIN_PASSWORD`
-   - `CORS_ORIGIN` can be left blank when serving the frontend from the same Render service.
+   - `CORS_ORIGIN` = your exact Netlify site origin, such as `https://brewora.netlify.app` (no trailing slash). Leave it blank only if the frontend is served from the same Render service.
 6. Configure MongoDB Atlas network access for the Render service's outbound IP addresses. If you temporarily allow `0.0.0.0/0`, use a dedicated database user with a strong password and restrict access as soon as possible.
 7. Deploy. The server uses Render's `PORT` value and seeds the default shop and initial owner on startup.
 8. Open `/admin/login.html` on the deployed service and sign in with the configured owner credentials.
@@ -91,6 +91,16 @@ LOGO_UPLOAD_DIR=/var/data/logo
 ```
 
 The app serves files from that directory at `/assets/logo/`. Without a persistent disk, uploaded files may be lost when Render replaces the instance.
+
+## Netlify frontend deployment
+
+1. Create a Netlify site from the same repository.
+2. Set **Base directory** to `Frontend`, leave **Build command** empty, and set **Publish directory** to `.`. The frontend is static HTML/CSS/JavaScript and has no build step.
+3. In `Frontend/api-config.js`, confirm `apiBaseUrl` points to the Render backend, for example `https://brewora-backend.onrender.com/api`, then deploy the frontend.
+4. In Render's environment settings, set `CORS_ORIGIN` to the exact Netlify site origin shown in Netlify (for example `https://brewora.netlify.app`, without a trailing slash). If you use a custom domain, use that origin instead.
+5. Redeploy the Render backend after changing `CORS_ORIGIN`, then open the Netlify site and test signup and admin login.
+
+The frontend's admin and customer pages use this shared API configuration. It also resolves uploaded logo paths against the backend origin so logos continue to load from Render.
 
 ## API overview
 
@@ -117,6 +127,7 @@ The stamp endpoint atomically increments one stamp per eligible request. The coo
 
 ## Notes
 
+- `Frontend/assets/logo/logo.jpg` is the default brand image used in the page headers and browser tab icons. A logo uploaded in Shop settings overrides it on customer cards.
 - Google Wallet pass creation, updates, and message sending are intentionally not implemented yet. Messages are stored as drafts while delivery is unavailable.
 - Reports count earned rewards from stamp visits recorded with the reward-earned marker. Visits created before that marker was introduced do not have historical reward-earned timestamps.
 - The frontend uses CDN-hosted QR, scanner, and chart libraries; customer QR generation and admin scanning/charts need network access to those CDNs.

@@ -23,7 +23,7 @@ function setLogoImage(image, fallback, url, alt) {
     return;
   }
 
-  image.src = url;
+  image.src = window.BreworaConfig.assetUrl(url);
   image.alt = alt;
   image.hidden = false;
   fallback.hidden = true;

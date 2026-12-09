@@ -1,6 +1,5 @@
 const shopName = document.querySelector('#shopName');
 const shopLogo = document.querySelector('#shopLogo');
-const brandMark = document.querySelector('#brandMark');
 const loyaltyCard = document.querySelector('#loyaltyCard');
 const qrPanel = document.querySelector('#qrPanel');
 const cardStatus = document.querySelector('#cardStatus');
@@ -38,14 +37,14 @@ function applyShopDesign(shop) {
   }
 
   if (typeof shop.logoUrl === 'string' && shop.logoUrl.trim()) {
-    shopLogo.src = shop.logoUrl;
+    shopLogo.src = window.BreworaConfig.assetUrl(shop.logoUrl);
     shopLogo.alt = `${shop.name || 'Cafe'} logo`;
     shopLogo.hidden = false;
-    brandMark.hidden = true;
-    shopLogo.addEventListener('error', () => {
-      shopLogo.hidden = true;
-      brandMark.hidden = false;
-    }, { once: true });
+    shopLogo.onerror = () => {
+      shopLogo.onerror = null;
+      shopLogo.src = '../assets/logo/logo.jpg';
+      shopLogo.alt = 'Brewora logo';
+    };
   }
 }
 
@@ -98,7 +97,9 @@ async function refreshCard() {
   }
 
   try {
-    const response = await fetch(`/api/customers/card/${encodeURIComponent(publicId)}`);
+    const response = await fetch(window.BreworaConfig.apiUrl(
+      `/customers/card/${encodeURIComponent(publicId)}`
+    ));
     const data = await response.json();
     if (!response.ok) {
       throw new Error(data.error || 'Your card could not be loaded.');
@@ -134,7 +135,9 @@ walletButton.addEventListener('click', async () => {
   walletButton.disabled = true;
 
   try {
-    const response = await fetch(`/api/wallet/google/${encodeURIComponent(publicId)}`);
+    const response = await fetch(window.BreworaConfig.apiUrl(
+      `/wallet/google/${encodeURIComponent(publicId)}`
+    ));
     const data = await response.json();
     if (!response.ok) {
       throw new Error(data.error || 'Google Wallet is unavailable right now.');

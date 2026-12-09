@@ -14,7 +14,7 @@
 
     let response;
     try {
-      response = await fetch(`/api${path}`, { ...fetchOptions, headers });
+      response = await fetch(window.BreworaConfig.apiUrl(path), { ...fetchOptions, headers });
     } catch (error) {
       throw new Error('Could not connect to Brewora. Check your connection and try again.');
     }

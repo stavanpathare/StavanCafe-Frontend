@@ -43,7 +43,6 @@ input {
   margin-bottom: 24px;
 }
 
-.brand-mark,
 .coffee-symbol {
   display: grid;
   flex: 0 0 auto;
@@ -304,6 +303,7 @@ input {
   border-color: rgba(255, 250, 241, 0.32);
   background: rgba(255, 250, 241, 0.1);
   color: #fffaf1;
+  object-fit: cover;
 }
 
 .card-tagline {

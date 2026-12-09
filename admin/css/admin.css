@@ -64,20 +64,15 @@ a {
 .brand-badge,
 .avatar,
 .preview-avatar {
-  display: grid;
+  display: block;
   flex: 0 0 auto;
-  place-items: center;
-  border-radius: 13px;
-  background: var(--coffee);
-  color: #fffaf3;
-  font-family: Georgia, "Times New Roman", serif;
-  font-weight: 700;
+  object-fit: cover;
 }
 
 .brand-badge {
   width: 40px;
   height: 40px;
-  font-size: 22px;
+  border-radius: 13px;
 }
 
 .sidebar-brand strong,
@@ -196,7 +191,6 @@ a {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  font-size: 16px;
 }
 
 .page-content {
@@ -367,17 +361,13 @@ a {
 }
 
 .welcome-card-mark {
-  display: grid;
+  display: block;
   flex: 0 0 auto;
-  place-items: center;
   width: 52px;
   height: 52px;
   border-radius: 50%;
   background: #efe5d9;
-  color: var(--coffee);
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 25px;
-  font-weight: 700;
+  object-fit: cover;
 }
 
 .welcome-card .eyebrow {
@@ -623,7 +613,6 @@ a {
   width: 43px;
   height: 43px;
   border-radius: 50%;
-  font-size: 19px;
 }
 
 .preview-heading .eyebrow {
@@ -986,8 +975,7 @@ a {
   font-weight: 700;
 }
 
-.design-shop-lockup img,
-.design-shop-lockup > span:first-child {
+.design-shop-lockup img {
   display: grid;
   flex: 0 0 auto;
   place-items: center;
@@ -996,10 +984,6 @@ a {
   border: 1px solid rgba(255, 250, 241, 0.35);
   border-radius: 50%;
   object-fit: cover;
-}
-
-.design-shop-lockup > span:first-child {
-  font-size: 16px;
 }
 
 .design-shop-lockup > span:last-child {
@@ -1484,7 +1468,6 @@ td.table-message {
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  font-size: 25px;
 }
 
 .brand-title {

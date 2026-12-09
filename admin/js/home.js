@@ -8,7 +8,6 @@ function displayAdmin() {
     if (admin && typeof admin.name === 'string') {
       const firstName = admin.name.trim().split(/\s+/)[0];
       adminName.textContent = firstName;
-      document.querySelector('#adminAvatar').textContent = firstName.charAt(0).toUpperCase() || 'B';
       welcomeName.textContent = firstName ? `, ${firstName}` : '';
     }
   } catch (error) {
