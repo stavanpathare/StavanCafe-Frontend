@@ -156,7 +156,24 @@ shopForm.addEventListener('submit', async (event) => {
       URL.revokeObjectURL(temporaryLogoUrl);
     }
     temporaryLogoUrl = '';
-    shopMessage.textContent = 'Shop settings saved.';
+    const locationSync = shop.walletLocationSync;
+    if (locationSync && locationSync.error) {
+      shopMessage.textContent = `Shop settings saved, but Google Wallet location sync failed: ${locationSync.error}`;
+      shopMessage.classList.add('is-error');
+    } else if (locationSync && locationSync.failedCount > 0) {
+      shopMessage.textContent = `Shop settings saved; Wallet location updated on ${locationSync.updatedCount} passes, with ${locationSync.failedCount} failures.`;
+      shopMessage.classList.add('is-error');
+    } else if (locationSync && locationSync.skippedCount > 0) {
+      shopMessage.textContent = `Shop settings saved; Wallet location updated on ${locationSync.updatedCount} passes. ${locationSync.skippedCount} saved pass${locationSync.skippedCount === 1 ? ' was' : 'es were'} not found.`;
+    } else if (locationSync && locationSync.updatedCount > 0) {
+      shopMessage.textContent = locationSync.locationConfigured
+        ? `Shop settings saved and location synced to ${locationSync.updatedCount} Google Wallet passes.`
+        : `Shop settings saved and location cleared from ${locationSync.updatedCount} Google Wallet passes.`;
+    } else {
+      shopMessage.textContent = locationSync && locationSync.locationConfigured
+        ? 'Shop settings saved. New Google Wallet passes will include the cafe location.'
+        : 'Shop settings saved.';
+    }
   } catch (error) {
     shopMessage.textContent = error.message || 'Shop settings could not be saved.';
     shopMessage.classList.add('is-error');
