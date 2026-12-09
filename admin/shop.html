@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6F4E37">
+  <title>Shop settings | Brewora Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</head>
+<body data-page="shop">
+  <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation" hidden></button>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">B</span>
+        <span><strong>Brewora</strong><small>LOYALTY DASHBOARD</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="home" href="index.html"><span>⌂</span>Home</a>
+        <a class="nav-link" data-nav="scan" href="scan.html"><span>▦</span>Scan</a>
+        <a class="nav-link" data-nav="customers" href="customers.html"><span>♙</span>Customers</a>
+        <a class="nav-link" data-nav="messages" href="messages.html"><span>✉</span>Messages</a>
+        <a class="nav-link" data-nav="shop" href="shop.html"><span>⚙</span>Shop</a>
+        <a class="nav-link" data-nav="report" href="report.html"><span>▤</span>Report</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link logout-link" href="login.html" data-logout><span>↪</span>Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">☰</button>
+        <div><p class="eyebrow">BREWORA CAFE</p><h1>Shop settings</h1></div>
+      </header>
+
+      <section class="page-content">
+        <div class="list-page-heading">
+          <div><h2>Make your card feel like Brewora.</h2><p class="muted-copy">Update the details customers see on their loyalty card.</p></div>
+        </div>
+        <div class="notice-banner" id="shopError" role="alert" hidden></div>
+
+        <div class="shop-settings-grid">
+          <section class="content-card settings-card" aria-labelledby="settingsTitle">
+            <div class="settings-card-heading">
+              <div><h2 id="settingsTitle">Card design</h2><p class="muted-copy">Changes apply to new and existing cards.</p></div>
+            </div>
+
+            <form id="shopForm" enctype="multipart/form-data">
+              <label for="shopNameInput">Cafe name</label>
+              <input id="shopNameInput" name="name" type="text" maxlength="100" required>
+
+              <label for="logoInput">Cafe logo</label>
+              <div class="logo-input-row">
+                <div class="logo-preview-frame">
+                  <img id="logoPreview" alt="Cafe logo preview" hidden>
+                  <span id="logoFallback" aria-hidden="true">B</span>
+                </div>
+                <div class="logo-input-details">
+                  <input id="logoInput" name="logo" type="file" accept="image/png,image/jpeg,image/webp">
+                  <p class="field-help">PNG, JPEG, or WebP. Maximum file size: 3 MB.</p>
+                </div>
+              </div>
+
+              <div class="settings-two-column">
+                <div>
+                  <label for="themeColorInput">Card theme color</label>
+                  <div class="color-input-wrap">
+                    <input id="themeColorInput" name="themeColor" type="color" value="#6F4E37" required>
+                    <span id="themeColorValue">#6F4E37</span>
+                  </div>
+                </div>
+                <div>
+                  <label for="rewardTargetInput">Visits for a reward</label>
+                  <input id="rewardTargetInput" name="rewardTarget" type="number" min="1" max="100" step="1" required>
+                </div>
+              </div>
+
+              <div class="settings-two-column">
+                <div>
+                  <label for="cooldownInput">Stamp cooldown (hours)</label>
+                  <input id="cooldownInput" name="cooldownHours" type="number" min="0" max="8760" step="0.5" required>
+                </div>
+                <div>
+                  <label for="rewardTextInput">Reward description</label>
+                  <input id="rewardTextInput" name="rewardText" type="text" maxlength="120" required>
+                </div>
+              </div>
+
+              <fieldset class="location-fieldset">
+                <legend>Cafe location <span>Optional</span></legend>
+                <div class="settings-two-column">
+                  <div><label for="latitudeInput">Latitude</label><input id="latitudeInput" name="lat" type="number" min="-90" max="90" step="any" placeholder="18.4575"></div>
+                  <div><label for="longitudeInput">Longitude</label><input id="longitudeInput" name="lng" type="number" min="-180" max="180" step="any" placeholder="73.8041"></div>
+                </div>
+                <label for="addressInput">Address</label>
+                <textarea id="addressInput" name="address" rows="2" maxlength="300" placeholder="Karve Nagar, Pune"></textarea>
+              </fieldset>
+
+              <p class="form-message" id="shopMessage" role="status" aria-live="polite"></p>
+              <button class="button button-primary settings-save-button" id="saveShopButton" type="submit">Save shop settings</button>
+            </form>
+          </section>
+
+          <aside class="content-card live-preview-panel" aria-labelledby="previewHeading">
+            <div class="preview-panel-heading">
+              <div><h2 id="previewHeading">Live preview</h2><p class="muted-copy">A look at your customer's card.</p></div>
+              <span class="preview-live-label">LIVE</span>
+            </div>
+            <div class="design-preview-card" id="designPreviewCard">
+              <div class="design-preview-header">
+                <div class="design-shop-lockup">
+                  <img id="previewLogo" alt="" hidden>
+                  <span id="previewLogoFallback" aria-hidden="true">B</span>
+                  <span id="previewShopName">Brewora</span>
+                </div>
+                <span class="preview-brand-label">REWARDS</span>
+              </div>
+              <p class="preview-greeting">Hello, coffee lover</p>
+              <p class="preview-target">Collect stamps with every visit</p>
+              <div class="preview-stamp-grid" id="previewStampGrid" aria-hidden="true"></div>
+              <div class="preview-card-footer">
+                <strong id="previewVisitCount">3 / 10 visits</strong>
+                <span id="previewRewardText">Free coffee</span>
+              </div>
+            </div>
+            <p class="preview-caption">The preview updates as you edit the form.</p>
+          </aside>
+        </div>
+      </section>
+      <footer class="dashboard-footer">Powered by <strong>Stavan Labs</strong></footer>
+    </main>
+  </div>
+</body>
+</html>

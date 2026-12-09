@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6F4E37">
+  <title>Your Brewora Loyalty Card</title>
+  <link rel="stylesheet" href="css/customer.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.4/qrcode.min.js" defer></script>
+  <script src="js/card.js" defer></script>
+</head>
+<body>
+  <main class="page-shell card-shell">
+    <header class="brand-header">
+      <img class="brand-logo" id="shopLogo" alt="" hidden>
+      <span class="brand-mark" id="brandMark" aria-hidden="true">B</span>
+      <span class="brand-name" id="shopName">Brewora</span>
+    </header>
+
+    <div class="card-status" id="cardStatus" role="status" aria-live="polite" hidden></div>
+
+    <section class="loyalty-card" id="loyaltyCard" aria-labelledby="cardGreeting" hidden>
+      <div class="loyalty-card-top">
+        <div>
+          <p class="card-kicker">BREWORA REWARDS</p>
+          <h1 id="cardGreeting">Hello there</h1>
+        </div>
+        <span class="coffee-symbol" aria-hidden="true">B</span>
+      </div>
+      <p class="card-tagline">Good coffee. Great company. One stamp at a time.</p>
+
+      <div class="stamp-grid" id="stampGrid" role="list" aria-label="Loyalty stamps"></div>
+      <div class="visit-count">
+        <strong id="visitCount">0 / 10 visits</strong>
+        <span>until your reward</span>
+      </div>
+
+      <div class="reward-ready" id="rewardReady" hidden>
+        <span class="reward-star" aria-hidden="true">★</span>
+        <span>
+          <strong>Reward ready!</strong>
+          <span id="rewardText">Enjoy a free coffee.</span>
+        </span>
+      </div>
+    </section>
+
+    <section class="qr-panel" id="qrPanel" aria-labelledby="qrTitle" hidden>
+      <h2 id="qrTitle">Your Brewora card</h2>
+      <p>Show this code to our team when you visit.</p>
+      <div class="qr-frame">
+        <canvas id="customerQr" role="img" aria-label="Your loyalty card QR code"></canvas>
+      </div>
+      <p class="qr-refresh-note">Your card updates automatically every 15 seconds.</p>
+      <button class="wallet-button" id="walletButton" type="button">
+        <span class="wallet-icon" aria-hidden="true">＋</span>
+        Add to Google Wallet
+      </button>
+      <p class="wallet-status" id="walletStatus" role="status" aria-live="polite"></p>
+    </section>
+
+    <footer class="customer-footer">
+      <span class="footer-dot" aria-hidden="true"></span>
+      See you at Brewora
+    </footer>
+  </main>
+</body>
+</html>

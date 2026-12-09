@@ -1,0 +1,122 @@
+# Brewora Loyalty Card
+
+A digital stamp card for Brewora cafe in Karve Nagar, Pune. The customer pages and admin dashboard are served by one Node.js + Express server. Data is stored in MongoDB Atlas with Mongoose.
+
+## Features
+
+- Customer signup and private loyalty card with a QR code
+- Admin login with bcrypt password hashes and JWT authentication
+- Atomic stamp updates, cooldown enforcement, and reward redemption
+- Searchable customer list and admin camera scanner with manual search fallback
+- Shop branding and logo upload
+- Reports with daily signup and stamp charts
+- Offer history; Google Wallet delivery remains a stub and does not send real messages
+
+## Requirements
+
+- Node.js 20 or newer
+- npm
+- MongoDB Atlas database and connection string
+
+## Local setup
+
+The project directories in this checkout are named `Backend` and `Frontend` (case-sensitive on deployment).
+
+1. Copy the environment template and edit it:
+
+   ```powershell
+   if (-not (Test-Path Backend\.env)) { Copy-Item Backend\.env.example Backend\.env }
+   ```
+
+2. Set `MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` in `Backend\.env`. Use a long, unique JWT secret and a strong owner password. Do not commit `.env`.
+3. Install dependencies and start the application:
+
+   ```powershell
+   Set-Location Backend
+   npm install
+   npm start
+   ```
+
+   The server connects to MongoDB, creates the default Brewora shop if needed, and creates the owner account if the configured email does not already exist. You can also run `npm run seed:admin` to seed explicitly; that command requires `ADMIN_EMAIL` and `ADMIN_PASSWORD`.
+
+4. Visit:
+
+   - Customer signup: `http://localhost:3000/customer/signup.html`
+   - Admin login: `http://localhost:3000/admin/login.html`
+
+The app also serves `/admin/index.html`, `/admin/scan.html`, `/admin/customers.html`, `/admin/messages.html`, `/admin/shop.html`, and `/admin/report.html`.
+
+### Environment variables
+
+| Variable | Required | Description |
+| --- | --- | --- |
+| `PORT` | No | HTTP port; defaults to `3000`. Render supplies this automatically. |
+| `NODE_ENV` | No | Use `production` when deployed. |
+| `MONGODB_URI` | Yes | MongoDB Atlas connection string. |
+| `JWT_SECRET` | Yes for admin use | Secret used to sign admin tokens. |
+| `JWT_EXPIRES_IN` | No | JWT lifetime; defaults to `1d`. |
+| `ADMIN_NAME` | No | Name for the initial owner; defaults to `Brewora Owner`. |
+| `ADMIN_EMAIL` | Recommended | Email for creating the initial owner. |
+| `ADMIN_PASSWORD` | Recommended | Password for creating the initial owner. |
+| `CORS_ORIGIN` | No | Allowed cross-origin origin. Leave blank for same-origin use. |
+| `LOGO_UPLOAD_DIR` | No | Logo storage directory. Defaults to `Frontend/assets/logo`. |
+| `GOOGLE_WALLET_ISSUER_ID` | No | Placeholder; Wallet integration is not active. |
+| `GOOGLE_WALLET_SERVICE_ACCOUNT_EMAIL` | No | Placeholder; Wallet integration is not active. |
+| `GOOGLE_WALLET_PRIVATE_KEY` | No | Placeholder; Wallet integration is not active. |
+
+## Render deployment
+
+1. Push the project to a Git provider connected to Render.
+2. In Render, create a **Web Service** for the repository.
+3. Set **Root Directory** to `Backend` (the directory name is case-sensitive).
+4. Set **Build Command** to `npm ci` and **Start Command** to `npm start`.
+5. Add environment variables in Render's service settings:
+   - `NODE_ENV=production`
+   - `MONGODB_URI`
+   - `JWT_SECRET`
+   - `ADMIN_NAME`
+   - `ADMIN_EMAIL`
+   - `ADMIN_PASSWORD`
+   - `CORS_ORIGIN` can be left blank when serving the frontend from the same Render service.
+6. Configure MongoDB Atlas network access for the Render service's outbound IP addresses. If you temporarily allow `0.0.0.0/0`, use a dedicated database user with a strong password and restrict access as soon as possible.
+7. Deploy. The server uses Render's `PORT` value and seeds the default shop and initial owner on startup.
+8. Open `/admin/login.html` on the deployed service and sign in with the configured owner credentials.
+
+### Persistent logo storage on Render
+
+Uploaded logos are files, so they need persistent storage if they must survive service replacement or redeployment. Attach a Render persistent disk mounted at `/var/data`, then set:
+
+```text
+LOGO_UPLOAD_DIR=/var/data/logo
+```
+
+The app serves files from that directory at `/assets/logo/`. Without a persistent disk, uploaded files may be lost when Render replaces the instance.
+
+## API overview
+
+Public customer endpoints:
+
+- `POST /api/customers/signup`
+- `GET /api/customers/card/:publicId`
+- `GET /api/shop/public`
+- `GET /api/wallet/google/:publicId` (stub)
+
+Admin endpoints require `Authorization: Bearer <JWT>`:
+
+- `POST /api/auth/login`
+- `GET /api/customers`
+- `GET /api/scan/lookup/:publicId`
+- `POST /api/scan/stamp`
+- `POST /api/scan/redeem`
+- `GET/PUT /api/shop`
+- `GET/POST /api/messages`
+- `GET /api/reports/home`
+- `GET /api/reports/summary?range=7d|30d|90d`
+
+The stamp endpoint atomically increments one stamp per eligible request. The cooldown and reward-ready checks are enforced server-side.
+
+## Notes
+
+- Google Wallet pass creation, updates, and message sending are intentionally not implemented yet. Messages are stored as drafts while delivery is unavailable.
+- Reports count earned rewards from stamp visits recorded with the reward-earned marker. Visits created before that marker was introduced do not have historical reward-earned timestamps.
+- The frontend uses CDN-hosted QR, scanner, and chart libraries; customer QR generation and admin scanning/charts need network access to those CDNs.

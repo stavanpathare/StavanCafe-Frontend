@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6F4E37">
+  <title>Admin Login | Brewora</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/login.js" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <header class="login-brand">
+      <span class="brand-badge" aria-hidden="true">B</span>
+      <div>
+        <p class="brand-title">Brewora</p>
+        <p class="brand-subtitle">Loyalty dashboard</p>
+      </div>
+    </header>
+
+    <section class="login-panel" aria-labelledby="loginTitle">
+      <p class="eyebrow">Good to have you back</p>
+      <h1 id="loginTitle">Sign in</h1>
+      <p class="muted-copy">Use your Brewora team account to continue.</p>
+
+      <form id="loginForm" novalidate>
+        <label for="email">Email address</label>
+        <input id="email" name="email" type="email" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+
+        <p class="form-message" id="loginMessage" role="alert" aria-live="polite"></p>
+        <button class="button button-primary button-full" id="loginButton" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <footer class="powered-footer">Powered by <strong>Stavan Labs</strong></footer>
+  </main>
+</body>
+</html>

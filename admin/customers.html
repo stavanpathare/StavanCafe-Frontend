@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6F4E37">
+  <title>Customers | Brewora Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/customers.js" defer></script>
+</head>
+<body data-page="customers">
+  <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation" hidden></button>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">B</span>
+        <span><strong>Brewora</strong><small>LOYALTY DASHBOARD</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="home" href="index.html"><span>⌂</span>Home</a>
+        <a class="nav-link" data-nav="scan" href="scan.html"><span>▦</span>Scan</a>
+        <a class="nav-link" data-nav="customers" href="customers.html"><span>♙</span>Customers</a>
+        <a class="nav-link" data-nav="messages" href="messages.html"><span>✉</span>Messages</a>
+        <a class="nav-link" data-nav="shop" href="shop.html"><span>⚙</span>Shop</a>
+        <a class="nav-link" data-nav="report" href="report.html"><span>▤</span>Report</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link logout-link" href="login.html" data-logout><span>↪</span>Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">☰</button>
+        <div><p class="eyebrow">BREWORA CAFE</p><h1>Customers</h1></div>
+      </header>
+
+      <section class="page-content">
+        <div class="list-page-heading">
+          <div><h2>Your regulars, all in one place.</h2><p class="muted-copy">Search by customer name or mobile number.</p></div>
+          <form id="customerSearchForm" class="customer-search-form">
+            <label class="sr-only" for="customerSearch">Search customers</label>
+            <input id="customerSearch" type="search" placeholder="Search customers…" autocomplete="off">
+            <button class="button button-secondary" type="submit">Search</button>
+          </form>
+        </div>
+
+        <div class="notice-banner" id="customersError" role="alert" hidden></div>
+        <section class="content-card table-card">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Customer</th>
+                  <th scope="col">Mobile</th>
+                  <th scope="col">Stamps</th>
+                  <th scope="col">Visits</th>
+                  <th scope="col">Rewards</th>
+                  <th scope="col">Last visit</th>
+                </tr>
+              </thead>
+              <tbody id="customerRows">
+                <tr><td class="table-message" colspan="6">Loading customers…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-pagination">
+            <span id="customerCount">Loading…</span>
+            <div>
+              <button class="button button-quiet" id="previousPage" type="button" disabled>Previous</button>
+              <button class="button button-quiet" id="nextPage" type="button" disabled>Next</button>
+            </div>
+          </div>
+        </section>
+      </section>
+      <footer class="dashboard-footer">Powered by <strong>Stavan Labs</strong></footer>
+    </main>
+  </div>
+</body>
+</html>

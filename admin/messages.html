@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6F4E37">
+  <title>Messages | Brewora Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/messages.js" defer></script>
+</head>
+<body data-page="messages">
+  <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation" hidden></button>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">B</span>
+        <span><strong>Brewora</strong><small>LOYALTY DASHBOARD</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="home" href="index.html"><span>⌂</span>Home</a>
+        <a class="nav-link" data-nav="scan" href="scan.html"><span>▦</span>Scan</a>
+        <a class="nav-link" data-nav="customers" href="customers.html"><span>♙</span>Customers</a>
+        <a class="nav-link" data-nav="messages" href="messages.html"><span>✉</span>Messages</a>
+        <a class="nav-link" data-nav="shop" href="shop.html"><span>⚙</span>Shop</a>
+        <a class="nav-link" data-nav="report" href="report.html"><span>▤</span>Report</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link logout-link" href="login.html" data-logout><span>↪</span>Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">☰</button>
+        <div><p class="eyebrow">BREWORA CAFE</p><h1>Messages</h1></div>
+      </header>
+
+      <section class="page-content">
+        <div class="list-page-heading">
+          <div><h2>Share a little something.</h2><p class="muted-copy">Create an offer for your loyalty-card customers.</p></div>
+        </div>
+
+        <div class="messages-layout">
+          <section class="content-card compose-card" aria-labelledby="composeTitle">
+            <div class="message-section-heading">
+              <div><h2 id="composeTitle">New offer</h2><p class="muted-copy">Write a short, welcoming message.</p></div>
+            </div>
+            <form id="messageForm">
+              <label for="messageTitle">Offer title</label>
+              <input id="messageTitle" name="title" type="text" maxlength="120" placeholder="A treat for your next visit" required>
+
+              <label for="messageText">Message</label>
+              <textarea id="messageText" name="message" rows="6" maxlength="2000" placeholder="Tell your customers what's brewing…" required></textarea>
+              <div class="message-field-footer">
+                <span>Up to 2,000 characters</span>
+                <span id="messageCharacterCount">0 / 2000</span>
+              </div>
+
+              <p class="message-status" id="messageStatus" role="status" aria-live="polite"></p>
+              <button class="button button-primary send-offer-button" id="sendOfferButton" type="submit">Send offer <span aria-hidden="true">→</span></button>
+              <p class="wallet-stub-note">Google Wallet delivery is not configured yet. Offers are saved as drafts until sending is enabled.</p>
+            </form>
+          </section>
+
+          <section class="content-card message-history-card" aria-labelledby="historyTitle">
+            <div class="message-section-heading">
+              <div><h2 id="historyTitle">Message history</h2><p class="muted-copy" id="historyCount">Loading saved offers…</p></div>
+            </div>
+            <div class="notice-banner" id="messagesError" role="alert" hidden></div>
+            <div class="message-history" id="messageHistory">
+              <p class="history-empty">Loading messages…</p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <footer class="dashboard-footer">Powered by <strong>Stavan Labs</strong></footer>
+    </main>
+  </div>
+</body>
+</html>

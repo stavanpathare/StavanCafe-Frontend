@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6F4E37">
+  <title>Join Brewora Rewards</title>
+  <link rel="stylesheet" href="css/customer.css">
+  <script src="js/signup.js" defer></script>
+</head>
+<body>
+  <main class="page-shell signup-shell">
+    <header class="brand-header">
+      <img class="brand-logo" id="shopLogo" alt="" hidden>
+      <span class="brand-mark" id="brandMark" aria-hidden="true">B</span>
+      <span class="brand-name" id="shopName">Brewora</span>
+    </header>
+
+    <section class="signup-panel" aria-labelledby="signupTitle">
+      <p class="eyebrow">A little more joy in every visit</p>
+      <h1 id="signupTitle">Your coffee, on us.</h1>
+      <p class="intro-copy">Join the Brewora loyalty card and collect stamps with every visit.</p>
+
+      <form id="signupForm" novalidate>
+        <label for="customerName">Your name</label>
+        <input
+          id="customerName"
+          name="name"
+          type="text"
+          autocomplete="name"
+          maxlength="100"
+          placeholder="e.g. Aanya"
+          required
+        >
+
+        <label for="customerPhone">Mobile number</label>
+        <div class="phone-field">
+          <span aria-hidden="true">+91</span>
+          <input
+            id="customerPhone"
+            name="phone"
+            type="tel"
+            inputmode="numeric"
+            autocomplete="tel-national"
+            pattern="[6-9][0-9]{9}"
+            maxlength="10"
+            placeholder="10-digit mobile number"
+            aria-describedby="phoneHint"
+            required
+          >
+        </div>
+        <p class="field-hint" id="phoneHint">Indian mobile number, without +91.</p>
+
+        <p class="form-status" id="formStatus" role="alert" aria-live="polite"></p>
+        <button class="primary-button" id="signupButton" type="submit">
+          Get my loyalty card
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+
+      <p class="shop-notice" id="shopNotice" role="status" aria-live="polite">Loading cafe details…</p>
+    </section>
+
+    <footer class="customer-footer">
+      <span class="footer-dot" aria-hidden="true"></span>
+      Made for your next favourite cup
+    </footer>
+  </main>
+</body>
+</html>

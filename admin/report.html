@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6F4E37">
+  <title>Reports | Brewora Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/api.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" defer></script>
+  <script src="js/report.js" defer></script>
+</head>
+<body data-page="report">
+  <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation" hidden></button>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">B</span>
+        <span><strong>Brewora</strong><small>LOYALTY DASHBOARD</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="home" href="index.html"><span>⌂</span>Home</a>
+        <a class="nav-link" data-nav="scan" href="scan.html"><span>▦</span>Scan</a>
+        <a class="nav-link" data-nav="customers" href="customers.html"><span>♙</span>Customers</a>
+        <a class="nav-link" data-nav="messages" href="messages.html"><span>✉</span>Messages</a>
+        <a class="nav-link" data-nav="shop" href="shop.html"><span>⚙</span>Shop</a>
+        <a class="nav-link" data-nav="report" href="report.html"><span>▤</span>Report</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link logout-link" href="login.html" data-logout><span>↪</span>Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">☰</button>
+        <div><p class="eyebrow">BREWORA CAFE</p><h1>Reports</h1></div>
+      </header>
+
+      <section class="page-content">
+        <div class="report-heading">
+          <div><h2>Your loyalty at a glance.</h2><p class="muted-copy">Track visits, customer growth, and rewards.</p></div>
+          <label class="report-filter">
+            <span>Date range</span>
+            <select id="reportRange" aria-label="Report date range">
+              <option value="7d">Last 7 days</option>
+              <option value="30d">Last 30 days</option>
+              <option value="90d">Last 90 days</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="notice-banner" id="reportError" role="alert" hidden></div>
+        <p class="report-loading" id="reportLoading" role="status" aria-live="polite">Loading report…</p>
+
+        <div class="report-metric-grid">
+          <article class="report-metric-card"><span>New customers</span><strong id="reportNewCustomers">—</strong><small>In selected period</small></article>
+          <article class="report-metric-card"><span>Regular customers</span><strong id="reportReturningCustomers">—</strong><small>Two or more visits</small></article>
+          <article class="report-metric-card"><span>Total stamps</span><strong id="reportTotalStamps">—</strong><small>In selected period</small></article>
+          <article class="report-metric-card"><span>Rewards earned</span><strong id="reportRewardsEarned">—</strong><small>In selected period</small></article>
+          <article class="report-metric-card"><span>Rewards redeemed</span><strong id="reportRewardsRedeemed">—</strong><small>In selected period</small></article>
+          <article class="report-metric-card"><span>Total customers</span><strong id="reportTotalCustomers">—</strong><small>All-time membership</small></article>
+        </div>
+
+        <div class="report-chart-grid">
+          <section class="content-card chart-card">
+            <div class="chart-heading"><div><h2>Stamps per day</h2><p class="muted-copy">Visits added to loyalty cards</p></div></div>
+            <div class="chart-wrap"><canvas id="stampsChart" aria-label="Line chart showing stamps per day" role="img"></canvas></div>
+          </section>
+          <section class="content-card chart-card">
+            <div class="chart-heading"><div><h2>New customers per day</h2><p class="muted-copy">New loyalty card sign-ups</p></div></div>
+            <div class="chart-wrap"><canvas id="signupsChart" aria-label="Bar chart showing new customers per day" role="img"></canvas></div>
+          </section>
+        </div>
+      </section>
+      <footer class="dashboard-footer">Powered by <strong>Stavan Labs</strong></footer>
+    </main>
+  </div>
+</body>
+</html>

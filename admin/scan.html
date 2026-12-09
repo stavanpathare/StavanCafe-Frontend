@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6F4E37">
+  <title>Scan | Brewora Admin</title>
+  <link rel="stylesheet" href="css/admin.css">
+  <script src="js/api.js" defer></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js" defer></script>
+  <script src="js/scan.js" defer></script>
+</head>
+<body data-page="scan">
+  <button class="sidebar-backdrop" id="sidebarBackdrop" aria-label="Close navigation" hidden></button>
+  <div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="sidebar-brand" href="index.html">
+        <span class="brand-badge" aria-hidden="true">B</span>
+        <span><strong>Brewora</strong><small>LOYALTY DASHBOARD</small></span>
+      </a>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-link" data-nav="home" href="index.html"><span>⌂</span>Home</a>
+        <a class="nav-link" data-nav="scan" href="scan.html"><span>▦</span>Scan</a>
+        <a class="nav-link" data-nav="customers" href="customers.html"><span>♙</span>Customers</a>
+        <a class="nav-link" data-nav="messages" href="messages.html"><span>✉</span>Messages</a>
+        <a class="nav-link" data-nav="shop" href="shop.html"><span>⚙</span>Shop</a>
+        <a class="nav-link" data-nav="report" href="report.html"><span>▤</span>Report</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a class="nav-link logout-link" href="login.html" data-logout><span>↪</span>Logout</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" type="button" data-sidebar-toggle aria-label="Open navigation">☰</button>
+        <div><p class="eyebrow">BREWORA CAFE</p><h1>Scan customer</h1></div>
+      </header>
+
+      <section class="page-content scan-layout">
+        <div class="scan-column">
+          <section class="content-card scanner-card">
+            <div class="section-heading">
+              <div><h2>Scan loyalty card</h2><p class="muted-copy">Point the camera at the customer's QR code.</p></div>
+              <span class="live-pill"><span></span> Ready</span>
+            </div>
+            <div id="reader" aria-label="QR code camera scanner"></div>
+            <p class="helper-copy">Camera access works on localhost or a secure HTTPS connection.</p>
+          </section>
+
+          <section class="content-card manual-search-card">
+            <h2>Find by mobile number</h2>
+            <p class="muted-copy">Use this if the customer can't show their QR code.</p>
+            <form id="manualSearchForm" class="inline-search-form">
+              <label class="sr-only" for="phoneSearch">Search by name or mobile number</label>
+              <input id="phoneSearch" name="search" type="search" inputmode="search" placeholder="Name or 10-digit mobile" autocomplete="off" required>
+              <button class="button button-secondary" id="searchButton" type="submit">Search</button>
+            </form>
+            <div class="search-results" id="searchResults" aria-live="polite"></div>
+          </section>
+        </div>
+
+        <section class="content-card customer-preview" id="customerPreview" aria-labelledby="previewTitle" hidden>
+          <div class="preview-heading">
+            <span class="preview-avatar" aria-hidden="true">B</span>
+            <div><p class="eyebrow">CUSTOMER CARD</p><h2 id="previewTitle">Customer preview</h2></div>
+          </div>
+          <div class="preview-stats">
+            <div><strong id="previewStamps">0</strong><span>Current stamps</span></div>
+            <div><strong id="previewVisits">0</strong><span>Total visits</span></div>
+          </div>
+          <div class="reward-notice" id="previewReward" hidden>★ Reward ready — redeem before adding another stamp.</div>
+          <p class="cooldown-notice" id="cooldownNotice" hidden></p>
+          <div class="preview-actions">
+            <button class="button button-primary button-full" id="addStampButton" type="button">Add stamp</button>
+            <button class="button button-secondary button-full" id="redeemButton" type="button" hidden>Redeem reward</button>
+          </div>
+          <p class="preview-hint">Each scan adds one stamp. Reward redemption resets the stamp card.</p>
+        </section>
+      </section>
+
+      <div class="toast" id="scanToast" role="status" aria-live="polite" hidden></div>
+      <footer class="dashboard-footer">Powered by <strong>Stavan Labs</strong></footer>
+    </main>
+  </div>
+</body>
+</html>
