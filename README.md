@@ -15,7 +15,7 @@ A digital stamp card for Brewora cafe in Karve Nagar, Pune. The customer pages a
 
 ## Requirements
 
-- Node.js 20 or newer
+- Node.js 20.19.0 or newer
 - npm
 - MongoDB Atlas database and connection string
 
@@ -104,6 +104,8 @@ The app serves files from that directory at `/assets/logo/`. Without a persisten
 5. Redeploy the Render backend after changing `CORS_ORIGIN`, then open the Netlify site and test signup and admin login.
 
 The frontend's admin and customer pages use this shared API configuration. It also resolves uploaded logo paths against the backend origin so logos continue to load from Render.
+
+When Express serves the frontend, it provides `/api-config.js` dynamically with a same-origin `/api` base and same-origin asset URLs. The static file in `Frontend/api-config.js` continues to point Netlify deployments to the Render API. Set `CORS_ORIGIN` to the Netlify origin for split hosting; it may be blank when the frontend is served by Express.
 
 ## API overview
 

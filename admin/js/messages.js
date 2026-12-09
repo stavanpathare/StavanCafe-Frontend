@@ -129,8 +129,20 @@ messageForm.addEventListener('submit', async (event) => {
   };
 
   sendOfferButton.disabled = true;
-  sendOfferButton.textContent = 'Sending via Google Wallet…';
+  sendOfferButton.textContent = 'Checking audience…';
   try {
+    const { recipientCount } = await AdminAPI.request('/messages/recipients');
+    if (!Number.isSafeInteger(recipientCount) || recipientCount < 0) {
+      throw new Error('The Wallet recipient count could not be loaded.');
+    }
+
+    const confirmation =
+      `Send "${payload.title}" to ${recipientCount} Google Wallet customers?\n\n${payload.message}`;
+    if (!window.confirm(confirmation)) {
+      return;
+    }
+
+    sendOfferButton.textContent = 'Sending via Google Wallet…';
     const data = await AdminAPI.request('/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
